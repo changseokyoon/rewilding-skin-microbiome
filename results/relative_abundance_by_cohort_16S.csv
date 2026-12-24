@@ -1,0 +1,481 @@
+"marker","level","phylum","taxon","group","timepoint","cohort","n","mean_rel"
+"16S","Genus","Actinomycetota","Cutibacterium","Rewilded","Initial","Cohort A",10,0.00575752895493633
+"16S","Genus","Actinomycetota","Cutibacterium","Rewilded","Initial","Cohort B",3,0.00407275130947893
+"16S","Genus","Actinomycetota","Cutibacterium","Rewilded","Initial","Cohort C",8,0.00365193380318465
+"16S","Genus","Actinomycetota","Cutibacterium","Rewilded","Final","Cohort A",10,0.00502803878589919
+"16S","Genus","Actinomycetota","Cutibacterium","Rewilded","Final","Cohort B",6,0.00447319025276996
+"16S","Genus","Actinomycetota","Cutibacterium","Rewilded","Final","Cohort C",8,0.00210468713721403
+"16S","Genus","Actinomycetota","Cutibacterium","Lab","Initial","Cohort A",9,0.00347059119053482
+"16S","Genus","Actinomycetota","Cutibacterium","Lab","Initial","Cohort B",4,0
+"16S","Genus","Actinomycetota","Cutibacterium","Lab","Initial","Cohort C",6,0.00554288659825504
+"16S","Genus","Actinomycetota","Cutibacterium","Lab","Final","Cohort A",9,0.0150385722283959
+"16S","Genus","Actinomycetota","Cutibacterium","Lab","Final","Cohort B",6,0.0137058764449298
+"16S","Genus","Actinomycetota","Cutibacterium","Lab","Final","Cohort C",7,0.0180708701257862
+"16S","Genus","Actinomycetota","Glutamicibacter","Rewilded","Initial","Cohort A",10,0
+"16S","Genus","Actinomycetota","Glutamicibacter","Rewilded","Initial","Cohort B",3,0
+"16S","Genus","Actinomycetota","Glutamicibacter","Rewilded","Initial","Cohort C",8,0
+"16S","Genus","Actinomycetota","Glutamicibacter","Rewilded","Final","Cohort A",10,0.00299848609754976
+"16S","Genus","Actinomycetota","Glutamicibacter","Rewilded","Final","Cohort B",6,0.0333673543349651
+"16S","Genus","Actinomycetota","Glutamicibacter","Rewilded","Final","Cohort C",8,0.00456223550645426
+"16S","Genus","Actinomycetota","Glutamicibacter","Lab","Initial","Cohort A",9,0
+"16S","Genus","Actinomycetota","Glutamicibacter","Lab","Initial","Cohort B",4,0
+"16S","Genus","Actinomycetota","Glutamicibacter","Lab","Initial","Cohort C",6,0.00131150981009338
+"16S","Genus","Actinomycetota","Glutamicibacter","Lab","Final","Cohort A",9,9.62047839320258e-05
+"16S","Genus","Actinomycetota","Glutamicibacter","Lab","Final","Cohort B",6,0
+"16S","Genus","Actinomycetota","Glutamicibacter","Lab","Final","Cohort C",7,0
+"16S","Genus","Actinomycetota","Microbacterium_A","Rewilded","Initial","Cohort A",10,0.000376893041500829
+"16S","Genus","Actinomycetota","Microbacterium_A","Rewilded","Initial","Cohort B",3,0
+"16S","Genus","Actinomycetota","Microbacterium_A","Rewilded","Initial","Cohort C",8,0.0018450971497454
+"16S","Genus","Actinomycetota","Microbacterium_A","Rewilded","Final","Cohort A",10,0.0164314759563814
+"16S","Genus","Actinomycetota","Microbacterium_A","Rewilded","Final","Cohort B",6,0.0230057243073651
+"16S","Genus","Actinomycetota","Microbacterium_A","Rewilded","Final","Cohort C",8,0.00618171227322572
+"16S","Genus","Actinomycetota","Microbacterium_A","Lab","Initial","Cohort A",9,2.73336066694e-05
+"16S","Genus","Actinomycetota","Microbacterium_A","Lab","Initial","Cohort B",4,0
+"16S","Genus","Actinomycetota","Microbacterium_A","Lab","Initial","Cohort C",6,0.00538518698393122
+"16S","Genus","Actinomycetota","Microbacterium_A","Lab","Final","Cohort A",9,0.00384994803153713
+"16S","Genus","Actinomycetota","Microbacterium_A","Lab","Final","Cohort B",6,0.00873318444865443
+"16S","Genus","Actinomycetota","Microbacterium_A","Lab","Final","Cohort C",7,0.00744305035945974
+"16S","Genus","Actinomycetota","Mycobacterium","Rewilded","Initial","Cohort A",10,0.000117420659512704
+"16S","Genus","Actinomycetota","Mycobacterium","Rewilded","Initial","Cohort B",3,0
+"16S","Genus","Actinomycetota","Mycobacterium","Rewilded","Initial","Cohort C",8,0.000232558139534884
+"16S","Genus","Actinomycetota","Mycobacterium","Rewilded","Final","Cohort A",10,0.0263658874242095
+"16S","Genus","Actinomycetota","Mycobacterium","Rewilded","Final","Cohort B",6,0.00824124679059366
+"16S","Genus","Actinomycetota","Mycobacterium","Rewilded","Final","Cohort C",8,0.00324647815091075
+"16S","Genus","Actinomycetota","Mycobacterium","Lab","Initial","Cohort A",9,0
+"16S","Genus","Actinomycetota","Mycobacterium","Lab","Initial","Cohort B",4,0
+"16S","Genus","Actinomycetota","Mycobacterium","Lab","Initial","Cohort C",6,0
+"16S","Genus","Actinomycetota","Mycobacterium","Lab","Final","Cohort A",9,0.00264492518432555
+"16S","Genus","Actinomycetota","Mycobacterium","Lab","Final","Cohort B",6,0.000762527233115468
+"16S","Genus","Actinomycetota","Mycobacterium","Lab","Final","Cohort C",7,0
+"16S","Genus","Actinomycetota","Nocardioides_A","Rewilded","Initial","Cohort A",10,6.84953847157442e-05
+"16S","Genus","Actinomycetota","Nocardioides_A","Rewilded","Initial","Cohort B",3,0
+"16S","Genus","Actinomycetota","Nocardioides_A","Rewilded","Initial","Cohort C",8,0
+"16S","Genus","Actinomycetota","Nocardioides_A","Rewilded","Final","Cohort A",10,0.0118595878937427
+"16S","Genus","Actinomycetota","Nocardioides_A","Rewilded","Final","Cohort B",6,0.0182079130441568
+"16S","Genus","Actinomycetota","Nocardioides_A","Rewilded","Final","Cohort C",8,0.0105080033672218
+"16S","Genus","Actinomycetota","Nocardioides_A","Lab","Initial","Cohort A",9,0
+"16S","Genus","Actinomycetota","Nocardioides_A","Lab","Initial","Cohort B",4,0
+"16S","Genus","Actinomycetota","Nocardioides_A","Lab","Initial","Cohort C",6,0
+"16S","Genus","Actinomycetota","Nocardioides_A","Lab","Final","Cohort A",9,0.000121311150722915
+"16S","Genus","Actinomycetota","Nocardioides_A","Lab","Final","Cohort B",6,0
+"16S","Genus","Actinomycetota","Nocardioides_A","Lab","Final","Cohort C",7,0
+"16S","Genus","Actinomycetota","Nocardiopsis_D","Rewilded","Initial","Cohort A",10,0.000192400192400192
+"16S","Genus","Actinomycetota","Nocardiopsis_D","Rewilded","Initial","Cohort B",3,0
+"16S","Genus","Actinomycetota","Nocardiopsis_D","Rewilded","Initial","Cohort C",8,0
+"16S","Genus","Actinomycetota","Nocardiopsis_D","Rewilded","Final","Cohort A",10,0.0264784539474047
+"16S","Genus","Actinomycetota","Nocardiopsis_D","Rewilded","Final","Cohort B",6,0
+"16S","Genus","Actinomycetota","Nocardiopsis_D","Rewilded","Final","Cohort C",8,0
+"16S","Genus","Actinomycetota","Nocardiopsis_D","Lab","Initial","Cohort A",9,0.00053529797465716
+"16S","Genus","Actinomycetota","Nocardiopsis_D","Lab","Initial","Cohort B",4,0
+"16S","Genus","Actinomycetota","Nocardiopsis_D","Lab","Initial","Cohort C",6,0
+"16S","Genus","Actinomycetota","Nocardiopsis_D","Lab","Final","Cohort A",9,0.000239562826068016
+"16S","Genus","Actinomycetota","Nocardiopsis_D","Lab","Final","Cohort B",6,0
+"16S","Genus","Actinomycetota","Nocardiopsis_D","Lab","Final","Cohort C",7,0
+"16S","Genus","Actinomycetota","Rhodococcus","Rewilded","Initial","Cohort A",10,2.26721382093545e-05
+"16S","Genus","Actinomycetota","Rhodococcus","Rewilded","Initial","Cohort B",3,0
+"16S","Genus","Actinomycetota","Rhodococcus","Rewilded","Initial","Cohort C",8,0
+"16S","Genus","Actinomycetota","Rhodococcus","Rewilded","Final","Cohort A",10,0.00515535990715417
+"16S","Genus","Actinomycetota","Rhodococcus","Rewilded","Final","Cohort B",6,0.0284249432803507
+"16S","Genus","Actinomycetota","Rhodococcus","Rewilded","Final","Cohort C",8,0.00647787214201399
+"16S","Genus","Actinomycetota","Rhodococcus","Lab","Initial","Cohort A",9,0
+"16S","Genus","Actinomycetota","Rhodococcus","Lab","Initial","Cohort B",4,0
+"16S","Genus","Actinomycetota","Rhodococcus","Lab","Initial","Cohort C",6,0
+"16S","Genus","Actinomycetota","Rhodococcus","Lab","Final","Cohort A",9,0.00145453958008043
+"16S","Genus","Actinomycetota","Rhodococcus","Lab","Final","Cohort B",6,0
+"16S","Genus","Actinomycetota","Rhodococcus","Lab","Final","Cohort C",7,0.000161969549724652
+"16S","Genus","Actinomycetota","Williamsia_A","Rewilded","Initial","Cohort A",10,0
+"16S","Genus","Actinomycetota","Williamsia_A","Rewilded","Initial","Cohort B",3,0
+"16S","Genus","Actinomycetota","Williamsia_A","Rewilded","Initial","Cohort C",8,0
+"16S","Genus","Actinomycetota","Williamsia_A","Rewilded","Final","Cohort A",10,0.00238751846227094
+"16S","Genus","Actinomycetota","Williamsia_A","Rewilded","Final","Cohort B",6,0.104178698220721
+"16S","Genus","Actinomycetota","Williamsia_A","Rewilded","Final","Cohort C",8,0.0220999512964095
+"16S","Genus","Actinomycetota","Williamsia_A","Lab","Initial","Cohort A",9,0
+"16S","Genus","Actinomycetota","Williamsia_A","Lab","Initial","Cohort B",4,0
+"16S","Genus","Actinomycetota","Williamsia_A","Lab","Initial","Cohort C",6,0
+"16S","Genus","Actinomycetota","Williamsia_A","Lab","Final","Cohort A",9,0
+"16S","Genus","Actinomycetota","Williamsia_A","Lab","Final","Cohort B",6,0.00145541148451971
+"16S","Genus","Actinomycetota","Williamsia_A","Lab","Final","Cohort C",7,0
+"16S","Genus","Bacillota","Brotaphodocola","Rewilded","Initial","Cohort A",10,0.00522428323922481
+"16S","Genus","Bacillota","Brotaphodocola","Rewilded","Initial","Cohort B",3,0.0239763504191441
+"16S","Genus","Bacillota","Brotaphodocola","Rewilded","Initial","Cohort C",8,0.016059942071459
+"16S","Genus","Bacillota","Brotaphodocola","Rewilded","Final","Cohort A",10,0.00395005903368194
+"16S","Genus","Bacillota","Brotaphodocola","Rewilded","Final","Cohort B",6,0.000418724609456521
+"16S","Genus","Bacillota","Brotaphodocola","Rewilded","Final","Cohort C",8,0.00323276354860023
+"16S","Genus","Bacillota","Brotaphodocola","Lab","Initial","Cohort A",9,0.0033144217420163
+"16S","Genus","Bacillota","Brotaphodocola","Lab","Initial","Cohort B",4,0.00891088631831939
+"16S","Genus","Bacillota","Brotaphodocola","Lab","Initial","Cohort C",6,0.014086642625451
+"16S","Genus","Bacillota","Brotaphodocola","Lab","Final","Cohort A",9,0.00629387297875908
+"16S","Genus","Bacillota","Brotaphodocola","Lab","Final","Cohort B",6,0.00734674727678852
+"16S","Genus","Bacillota","Brotaphodocola","Lab","Final","Cohort C",7,0.00770546728568813
+"16S","Genus","Bacillota","COE1","Rewilded","Initial","Cohort A",10,0.0510172448682904
+"16S","Genus","Bacillota","COE1","Rewilded","Initial","Cohort B",3,0.101585089185624
+"16S","Genus","Bacillota","COE1","Rewilded","Initial","Cohort C",8,0.0671542522263881
+"16S","Genus","Bacillota","COE1","Rewilded","Final","Cohort A",10,0.0233466090239106
+"16S","Genus","Bacillota","COE1","Rewilded","Final","Cohort B",6,0.0032662616169133
+"16S","Genus","Bacillota","COE1","Rewilded","Final","Cohort C",8,0.00864754477960844
+"16S","Genus","Bacillota","COE1","Lab","Initial","Cohort A",9,0.0342865299473739
+"16S","Genus","Bacillota","COE1","Lab","Initial","Cohort B",4,0.0714731003055268
+"16S","Genus","Bacillota","COE1","Lab","Initial","Cohort C",6,0.0815160954491489
+"16S","Genus","Bacillota","COE1","Lab","Final","Cohort A",9,0.0573018795741333
+"16S","Genus","Bacillota","COE1","Lab","Final","Cohort B",6,0.0569251390332577
+"16S","Genus","Bacillota","COE1","Lab","Final","Cohort C",7,0.0351332692253707
+"16S","Genus","Bacillota","Clostridium_T","Rewilded","Initial","Cohort A",10,0.015878859504973
+"16S","Genus","Bacillota","Clostridium_T","Rewilded","Initial","Cohort B",3,0.0478933623044873
+"16S","Genus","Bacillota","Clostridium_T","Rewilded","Initial","Cohort C",8,0.0610080344932235
+"16S","Genus","Bacillota","Clostridium_T","Rewilded","Final","Cohort A",10,0.00653895712770568
+"16S","Genus","Bacillota","Clostridium_T","Rewilded","Final","Cohort B",6,0
+"16S","Genus","Bacillota","Clostridium_T","Rewilded","Final","Cohort C",8,0
+"16S","Genus","Bacillota","Clostridium_T","Lab","Initial","Cohort A",9,0.0108734574107919
+"16S","Genus","Bacillota","Clostridium_T","Lab","Initial","Cohort B",4,0.048637335704827
+"16S","Genus","Bacillota","Clostridium_T","Lab","Initial","Cohort C",6,0.0371043993878571
+"16S","Genus","Bacillota","Clostridium_T","Lab","Final","Cohort A",9,0.0333387616064156
+"16S","Genus","Bacillota","Clostridium_T","Lab","Final","Cohort B",6,0.0251152210375417
+"16S","Genus","Bacillota","Clostridium_T","Lab","Final","Cohort C",7,0.151296329248541
+"16S","Genus","Bacillota","Dubosiella","Rewilded","Initial","Cohort A",10,0
+"16S","Genus","Bacillota","Dubosiella","Rewilded","Initial","Cohort B",3,0.00557916929207013
+"16S","Genus","Bacillota","Dubosiella","Rewilded","Initial","Cohort C",8,0.0698287705366447
+"16S","Genus","Bacillota","Dubosiella","Rewilded","Final","Cohort A",10,0.00112125946647629
+"16S","Genus","Bacillota","Dubosiella","Rewilded","Final","Cohort B",6,0
+"16S","Genus","Bacillota","Dubosiella","Rewilded","Final","Cohort C",8,0
+"16S","Genus","Bacillota","Dubosiella","Lab","Initial","Cohort A",9,0
+"16S","Genus","Bacillota","Dubosiella","Lab","Initial","Cohort B",4,0.00520442610652663
+"16S","Genus","Bacillota","Dubosiella","Lab","Initial","Cohort C",6,0.0959868349846579
+"16S","Genus","Bacillota","Dubosiella","Lab","Final","Cohort A",9,0.000388669786866908
+"16S","Genus","Bacillota","Dubosiella","Lab","Final","Cohort B",6,0.00183908205015563
+"16S","Genus","Bacillota","Dubosiella","Lab","Final","Cohort C",7,0.0364569501752469
+"16S","Genus","Bacillota","Dysosmobacter","Rewilded","Initial","Cohort A",10,0.0108990766427383
+"16S","Genus","Bacillota","Dysosmobacter","Rewilded","Initial","Cohort B",3,0.00560854511587899
+"16S","Genus","Bacillota","Dysosmobacter","Rewilded","Initial","Cohort C",8,0.0143126196619643
+"16S","Genus","Bacillota","Dysosmobacter","Rewilded","Final","Cohort A",10,0.00569749313500729
+"16S","Genus","Bacillota","Dysosmobacter","Rewilded","Final","Cohort B",6,0.00056675046551624
+"16S","Genus","Bacillota","Dysosmobacter","Rewilded","Final","Cohort C",8,0.0104462349302753
+"16S","Genus","Bacillota","Dysosmobacter","Lab","Initial","Cohort A",9,0.00847751323918179
+"16S","Genus","Bacillota","Dysosmobacter","Lab","Initial","Cohort B",4,0.00934999183406827
+"16S","Genus","Bacillota","Dysosmobacter","Lab","Initial","Cohort C",6,0.0154266885430904
+"16S","Genus","Bacillota","Dysosmobacter","Lab","Final","Cohort A",9,0.012071517069421
+"16S","Genus","Bacillota","Dysosmobacter","Lab","Final","Cohort B",6,0.00507055614698556
+"16S","Genus","Bacillota","Dysosmobacter","Lab","Final","Cohort C",7,0.00887123902277934
+"16S","Genus","Bacillota","Enterococcus_H","Rewilded","Initial","Cohort A",10,0.0289022376048923
+"16S","Genus","Bacillota","Enterococcus_H","Rewilded","Initial","Cohort B",3,0.0139997200055999
+"16S","Genus","Bacillota","Enterococcus_H","Rewilded","Initial","Cohort C",8,0
+"16S","Genus","Bacillota","Enterococcus_H","Rewilded","Final","Cohort A",10,5.48933708405044e-05
+"16S","Genus","Bacillota","Enterococcus_H","Rewilded","Final","Cohort B",6,0.00067874162587679
+"16S","Genus","Bacillota","Enterococcus_H","Rewilded","Final","Cohort C",8,0.00233294681414756
+"16S","Genus","Bacillota","Enterococcus_H","Lab","Initial","Cohort A",9,0.027041121229178
+"16S","Genus","Bacillota","Enterococcus_H","Lab","Initial","Cohort B",4,0
+"16S","Genus","Bacillota","Enterococcus_H","Lab","Initial","Cohort C",6,0
+"16S","Genus","Bacillota","Enterococcus_H","Lab","Final","Cohort A",9,0.000298665673565719
+"16S","Genus","Bacillota","Enterococcus_H","Lab","Final","Cohort B",6,0.00332677810553917
+"16S","Genus","Bacillota","Enterococcus_H","Lab","Final","Cohort C",7,0.000430941607412196
+"16S","Genus","Bacillota","Faecalibaculum","Rewilded","Initial","Cohort A",10,0
+"16S","Genus","Bacillota","Faecalibaculum","Rewilded","Initial","Cohort B",3,0.00510151832081905
+"16S","Genus","Bacillota","Faecalibaculum","Rewilded","Initial","Cohort C",8,0.0424540532901787
+"16S","Genus","Bacillota","Faecalibaculum","Rewilded","Final","Cohort A",10,0.00010924981791697
+"16S","Genus","Bacillota","Faecalibaculum","Rewilded","Final","Cohort B",6,0
+"16S","Genus","Bacillota","Faecalibaculum","Rewilded","Final","Cohort C",8,0
+"16S","Genus","Bacillota","Faecalibaculum","Lab","Initial","Cohort A",9,0
+"16S","Genus","Bacillota","Faecalibaculum","Lab","Initial","Cohort B",4,0.00473555888972243
+"16S","Genus","Bacillota","Faecalibaculum","Lab","Initial","Cohort C",6,0.0528196499715693
+"16S","Genus","Bacillota","Faecalibaculum","Lab","Final","Cohort A",9,0
+"16S","Genus","Bacillota","Faecalibaculum","Lab","Final","Cohort B",6,0
+"16S","Genus","Bacillota","Faecalibaculum","Lab","Final","Cohort C",7,0.0231451721399073
+"16S","Genus","Bacillota","Mammaliicoccus","Rewilded","Initial","Cohort A",10,0.121384163427895
+"16S","Genus","Bacillota","Mammaliicoccus","Rewilded","Initial","Cohort B",3,0.0195996080078398
+"16S","Genus","Bacillota","Mammaliicoccus","Rewilded","Initial","Cohort C",8,0
+"16S","Genus","Bacillota","Mammaliicoccus","Rewilded","Final","Cohort A",10,0.011685451436792
+"16S","Genus","Bacillota","Mammaliicoccus","Rewilded","Final","Cohort B",6,0.0143251780693769
+"16S","Genus","Bacillota","Mammaliicoccus","Rewilded","Final","Cohort C",8,0.00884440731297709
+"16S","Genus","Bacillota","Mammaliicoccus","Lab","Initial","Cohort A",9,0.118294826979685
+"16S","Genus","Bacillota","Mammaliicoccus","Lab","Initial","Cohort B",4,0.000918918918918919
+"16S","Genus","Bacillota","Mammaliicoccus","Lab","Initial","Cohort C",6,0.000497429945282706
+"16S","Genus","Bacillota","Mammaliicoccus","Lab","Final","Cohort A",9,0.0574286191528171
+"16S","Genus","Bacillota","Mammaliicoccus","Lab","Final","Cohort B",6,0.00248737288570422
+"16S","Genus","Bacillota","Mammaliicoccus","Lab","Final","Cohort C",7,0
+"16S","Genus","Bacillota","Staphylococcus","Rewilded","Initial","Cohort A",10,0.33648814869463
+"16S","Genus","Bacillota","Staphylococcus","Rewilded","Initial","Cohort B",3,0.0447862048171056
+"16S","Genus","Bacillota","Staphylococcus","Rewilded","Initial","Cohort C",8,0.00913553040241426
+"16S","Genus","Bacillota","Staphylococcus","Rewilded","Final","Cohort A",10,0.0372992887746525
+"16S","Genus","Bacillota","Staphylococcus","Rewilded","Final","Cohort B",6,0.0938266221845019
+"16S","Genus","Bacillota","Staphylococcus","Rewilded","Final","Cohort C",8,0.376087250173365
+"16S","Genus","Bacillota","Staphylococcus","Lab","Initial","Cohort A",9,0.277367336757928
+"16S","Genus","Bacillota","Staphylococcus","Lab","Initial","Cohort B",4,0.0172770847423196
+"16S","Genus","Bacillota","Staphylococcus","Lab","Initial","Cohort C",6,0.0158972096715312
+"16S","Genus","Bacillota","Staphylococcus","Lab","Final","Cohort A",9,0.0299661748121222
+"16S","Genus","Bacillota","Staphylococcus","Lab","Final","Cohort B",6,0.103680087153343
+"16S","Genus","Bacillota","Staphylococcus","Lab","Final","Cohort C",7,0.00672242206985032
+"16S","Genus","Bacillota","Streptococcus","Rewilded","Initial","Cohort A",10,0.0100442732171838
+"16S","Genus","Bacillota","Streptococcus","Rewilded","Initial","Cohort B",3,0.0687573204792155
+"16S","Genus","Bacillota","Streptococcus","Rewilded","Initial","Cohort C",8,0.0420784853735439
+"16S","Genus","Bacillota","Streptococcus","Rewilded","Final","Cohort A",10,0.00561396597235973
+"16S","Genus","Bacillota","Streptococcus","Rewilded","Final","Cohort B",6,0
+"16S","Genus","Bacillota","Streptococcus","Rewilded","Final","Cohort C",8,0.000672568455240398
+"16S","Genus","Bacillota","Streptococcus","Lab","Initial","Cohort A",9,0.00885310324157275
+"16S","Genus","Bacillota","Streptococcus","Lab","Initial","Cohort B",4,0.0691065842956065
+"16S","Genus","Bacillota","Streptococcus","Lab","Initial","Cohort C",6,0.0822501062424942
+"16S","Genus","Bacillota","Streptococcus","Lab","Final","Cohort A",9,0.00950111255631825
+"16S","Genus","Bacillota","Streptococcus","Lab","Final","Cohort B",6,0.0534524177338508
+"16S","Genus","Bacillota","Streptococcus","Lab","Final","Cohort C",7,0.0762659008214233
+"16S","Genus","Bacillota","Turicibacter","Rewilded","Initial","Cohort A",10,0.0455283481891692
+"16S","Genus","Bacillota","Turicibacter","Rewilded","Initial","Cohort B",3,0.0331442120239437
+"16S","Genus","Bacillota","Turicibacter","Rewilded","Initial","Cohort C",8,0.0498871261623859
+"16S","Genus","Bacillota","Turicibacter","Rewilded","Final","Cohort A",10,0.00203484922683384
+"16S","Genus","Bacillota","Turicibacter","Rewilded","Final","Cohort B",6,0
+"16S","Genus","Bacillota","Turicibacter","Rewilded","Final","Cohort C",8,0
+"16S","Genus","Bacillota","Turicibacter","Lab","Initial","Cohort A",9,0.0426751511485044
+"16S","Genus","Bacillota","Turicibacter","Lab","Initial","Cohort B",4,0.0253946247993316
+"16S","Genus","Bacillota","Turicibacter","Lab","Initial","Cohort C",6,0.0383523355398013
+"16S","Genus","Bacillota","Turicibacter","Lab","Final","Cohort A",9,0.0370399212164811
+"16S","Genus","Bacillota","Turicibacter","Lab","Final","Cohort B",6,0.0341443034528834
+"16S","Genus","Bacillota","Turicibacter","Lab","Final","Cohort C",7,0.0748590006835503
+"16S","Genus","Bacillota","UBA3282","Rewilded","Initial","Cohort A",10,0.00432319653244123
+"16S","Genus","Bacillota","UBA3282","Rewilded","Initial","Cohort B",3,0.0475340619195367
+"16S","Genus","Bacillota","UBA3282","Rewilded","Initial","Cohort C",8,0.0280455652531958
+"16S","Genus","Bacillota","UBA3282","Rewilded","Final","Cohort A",10,0.0282553674712711
+"16S","Genus","Bacillota","UBA3282","Rewilded","Final","Cohort B",6,0.00399852077844035
+"16S","Genus","Bacillota","UBA3282","Rewilded","Final","Cohort C",8,0.0121751184015776
+"16S","Genus","Bacillota","UBA3282","Lab","Initial","Cohort A",9,0.00247513293968078
+"16S","Genus","Bacillota","UBA3282","Lab","Initial","Cohort B",4,0.0249844639867093
+"16S","Genus","Bacillota","UBA3282","Lab","Initial","Cohort C",6,0.025606116043997
+"16S","Genus","Bacillota","UBA3282","Lab","Final","Cohort A",9,0.00731503185740035
+"16S","Genus","Bacillota","UBA3282","Lab","Final","Cohort B",6,0.0259481268744926
+"16S","Genus","Bacillota","UBA3282","Lab","Final","Cohort C",7,0.0260903991907507
+"16S","Genus","Bacillota","UMGS1994","Rewilded","Initial","Cohort A",10,0.0075038336618066
+"16S","Genus","Bacillota","UMGS1994","Rewilded","Initial","Cohort B",3,0.0055257597919714
+"16S","Genus","Bacillota","UMGS1994","Rewilded","Initial","Cohort C",8,0.0177501329208562
+"16S","Genus","Bacillota","UMGS1994","Rewilded","Final","Cohort A",10,0.00576038685208316
+"16S","Genus","Bacillota","UMGS1994","Rewilded","Final","Cohort B",6,0.00106825161463908
+"16S","Genus","Bacillota","UMGS1994","Rewilded","Final","Cohort C",8,0.00874836512598961
+"16S","Genus","Bacillota","UMGS1994","Lab","Initial","Cohort A",9,0.0104665079792093
+"16S","Genus","Bacillota","UMGS1994","Lab","Initial","Cohort B",4,0.0106858149117162
+"16S","Genus","Bacillota","UMGS1994","Lab","Initial","Cohort C",6,0.01991930849234
+"16S","Genus","Bacillota","UMGS1994","Lab","Final","Cohort A",9,0.00174649274364181
+"16S","Genus","Bacillota","UMGS1994","Lab","Final","Cohort B",6,0.000829445308449974
+"16S","Genus","Bacillota","UMGS1994","Lab","Final","Cohort C",7,0.0386683385861588
+"16S","Genus","Bacillota","Unclassified Lachnospiraceae","Rewilded","Initial","Cohort A",10,0.0226257904699925
+"16S","Genus","Bacillota","Unclassified Lachnospiraceae","Rewilded","Initial","Cohort B",3,0.0891128412820506
+"16S","Genus","Bacillota","Unclassified Lachnospiraceae","Rewilded","Initial","Cohort C",8,0.0782142036868151
+"16S","Genus","Bacillota","Unclassified Lachnospiraceae","Rewilded","Final","Cohort A",10,0.0432725922565866
+"16S","Genus","Bacillota","Unclassified Lachnospiraceae","Rewilded","Final","Cohort B",6,0.00664558248605784
+"16S","Genus","Bacillota","Unclassified Lachnospiraceae","Rewilded","Final","Cohort C",8,0.0299229370365421
+"16S","Genus","Bacillota","Unclassified Lachnospiraceae","Lab","Initial","Cohort A",9,0.0348679003051846
+"16S","Genus","Bacillota","Unclassified Lachnospiraceae","Lab","Initial","Cohort B",4,0.0854084632708227
+"16S","Genus","Bacillota","Unclassified Lachnospiraceae","Lab","Initial","Cohort C",6,0.093703468096901
+"16S","Genus","Bacillota","Unclassified Lachnospiraceae","Lab","Final","Cohort A",9,0.0461395171093625
+"16S","Genus","Bacillota","Unclassified Lachnospiraceae","Lab","Final","Cohort B",6,0.0465755801964167
+"16S","Genus","Bacillota","Unclassified Lachnospiraceae","Lab","Final","Cohort C",7,0.0511945671122084
+"16S","Genus","Bacillota","Unclassified Oscillospiraceae","Rewilded","Initial","Cohort A",10,0.00672480672767078
+"16S","Genus","Bacillota","Unclassified Oscillospiraceae","Rewilded","Initial","Cohort B",3,0.0191985036995444
+"16S","Genus","Bacillota","Unclassified Oscillospiraceae","Rewilded","Initial","Cohort C",8,0.0291871706106892
+"16S","Genus","Bacillota","Unclassified Oscillospiraceae","Rewilded","Final","Cohort A",10,0.00768176950762572
+"16S","Genus","Bacillota","Unclassified Oscillospiraceae","Rewilded","Final","Cohort B",6,0.00282278462290025
+"16S","Genus","Bacillota","Unclassified Oscillospiraceae","Rewilded","Final","Cohort C",8,0.0113746627095653
+"16S","Genus","Bacillota","Unclassified Oscillospiraceae","Lab","Initial","Cohort A",9,0.00727260460585674
+"16S","Genus","Bacillota","Unclassified Oscillospiraceae","Lab","Initial","Cohort B",4,0.0143583817283293
+"16S","Genus","Bacillota","Unclassified Oscillospiraceae","Lab","Initial","Cohort C",6,0.023492909645347
+"16S","Genus","Bacillota","Unclassified Oscillospiraceae","Lab","Final","Cohort A",9,0.0141027176142806
+"16S","Genus","Bacillota","Unclassified Oscillospiraceae","Lab","Final","Cohort B",6,0.0066784741897415
+"16S","Genus","Bacillota","Unclassified Oscillospiraceae","Lab","Final","Cohort C",7,0.00724365023416117
+"16S","Genus","Bacteroidota","Alistipes_A","Rewilded","Initial","Cohort A",10,0.0301845005075608
+"16S","Genus","Bacteroidota","Alistipes_A","Rewilded","Initial","Cohort B",3,0.00111997760044799
+"16S","Genus","Bacteroidota","Alistipes_A","Rewilded","Initial","Cohort C",8,0
+"16S","Genus","Bacteroidota","Alistipes_A","Rewilded","Final","Cohort A",10,0.0112166176510052
+"16S","Genus","Bacteroidota","Alistipes_A","Rewilded","Final","Cohort B",6,0.000346692553043961
+"16S","Genus","Bacteroidota","Alistipes_A","Rewilded","Final","Cohort C",8,0.0116261989907933
+"16S","Genus","Bacteroidota","Alistipes_A","Lab","Initial","Cohort A",9,0.0550264021372751
+"16S","Genus","Bacteroidota","Alistipes_A","Lab","Initial","Cohort B",4,0.0167909129175297
+"16S","Genus","Bacteroidota","Alistipes_A","Lab","Initial","Cohort C",6,0
+"16S","Genus","Bacteroidota","Alistipes_A","Lab","Final","Cohort A",9,0.0392329880262779
+"16S","Genus","Bacteroidota","Alistipes_A","Lab","Final","Cohort B",6,0.00767807480373742
+"16S","Genus","Bacteroidota","Alistipes_A","Lab","Final","Cohort C",7,0.00311325187969925
+"16S","Genus","Bacteroidota","Bacteroides_H","Rewilded","Initial","Cohort A",10,0.000110300356354997
+"16S","Genus","Bacteroidota","Bacteroides_H","Rewilded","Initial","Cohort B",3,0
+"16S","Genus","Bacteroidota","Bacteroides_H","Rewilded","Initial","Cohort C",8,0
+"16S","Genus","Bacteroidota","Bacteroides_H","Rewilded","Final","Cohort A",10,0.111673044342889
+"16S","Genus","Bacteroidota","Bacteroides_H","Rewilded","Final","Cohort B",6,0.00528142297071559
+"16S","Genus","Bacteroidota","Bacteroides_H","Rewilded","Final","Cohort C",8,0.031610088450377
+"16S","Genus","Bacteroidota","Bacteroides_H","Lab","Initial","Cohort A",9,0
+"16S","Genus","Bacteroidota","Bacteroides_H","Lab","Initial","Cohort B",4,0
+"16S","Genus","Bacteroidota","Bacteroides_H","Lab","Initial","Cohort C",6,0
+"16S","Genus","Bacteroidota","Bacteroides_H","Lab","Final","Cohort A",9,0.0151916375994896
+"16S","Genus","Bacteroidota","Bacteroides_H","Lab","Final","Cohort B",6,0
+"16S","Genus","Bacteroidota","Bacteroides_H","Lab","Final","Cohort C",7,0
+"16S","Genus","Bacteroidota","Duncaniella","Rewilded","Initial","Cohort A",10,0.117055699855418
+"16S","Genus","Bacteroidota","Duncaniella","Rewilded","Initial","Cohort B",3,0.164821528323509
+"16S","Genus","Bacteroidota","Duncaniella","Rewilded","Initial","Cohort C",8,0.0673411583148978
+"16S","Genus","Bacteroidota","Duncaniella","Rewilded","Final","Cohort A",10,0.0236201114088731
+"16S","Genus","Bacteroidota","Duncaniella","Rewilded","Final","Cohort B",6,0.0647041097030272
+"16S","Genus","Bacteroidota","Duncaniella","Rewilded","Final","Cohort C",8,0.0404773273047429
+"16S","Genus","Bacteroidota","Duncaniella","Lab","Initial","Cohort A",9,0.147731746836537
+"16S","Genus","Bacteroidota","Duncaniella","Lab","Initial","Cohort B",4,0.298406467294902
+"16S","Genus","Bacteroidota","Duncaniella","Lab","Initial","Cohort C",6,0.00138174984800752
+"16S","Genus","Bacteroidota","Duncaniella","Lab","Final","Cohort A",9,0.0880895786385903
+"16S","Genus","Bacteroidota","Duncaniella","Lab","Final","Cohort B",6,0.277509500389853
+"16S","Genus","Bacteroidota","Duncaniella","Lab","Final","Cohort C",7,0.0167410714285714
+"16S","Genus","Bacteroidota","Lepagella","Rewilded","Initial","Cohort A",10,0.0268508885161804
+"16S","Genus","Bacteroidota","Lepagella","Rewilded","Initial","Cohort B",3,0.0559200561357669
+"16S","Genus","Bacteroidota","Lepagella","Rewilded","Initial","Cohort C",8,0.170753419262895
+"16S","Genus","Bacteroidota","Lepagella","Rewilded","Final","Cohort A",10,0.0127716402800609
+"16S","Genus","Bacteroidota","Lepagella","Rewilded","Final","Cohort B",6,0.000423735342609285
+"16S","Genus","Bacteroidota","Lepagella","Rewilded","Final","Cohort C",8,0.000593825712853661
+"16S","Genus","Bacteroidota","Lepagella","Lab","Initial","Cohort A",9,0.0375536601310908
+"16S","Genus","Bacteroidota","Lepagella","Lab","Initial","Cohort B",4,0.0239122280570143
+"16S","Genus","Bacteroidota","Lepagella","Lab","Initial","Cohort C",6,0.157030254124258
+"16S","Genus","Bacteroidota","Lepagella","Lab","Final","Cohort A",9,0.0313174243717568
+"16S","Genus","Bacteroidota","Lepagella","Lab","Final","Cohort B",6,0.0257372081400282
+"16S","Genus","Bacteroidota","Lepagella","Lab","Final","Cohort C",7,0.193168018598394
+"16S","Genus","Bacteroidota","Parabacteroides_B","Rewilded","Initial","Cohort A",10,0.000263023926692686
+"16S","Genus","Bacteroidota","Parabacteroides_B","Rewilded","Initial","Cohort B",3,0
+"16S","Genus","Bacteroidota","Parabacteroides_B","Rewilded","Initial","Cohort C",8,0
+"16S","Genus","Bacteroidota","Parabacteroides_B","Rewilded","Final","Cohort A",10,0.0310410592070438
+"16S","Genus","Bacteroidota","Parabacteroides_B","Rewilded","Final","Cohort B",6,0.000562412363826869
+"16S","Genus","Bacteroidota","Parabacteroides_B","Rewilded","Final","Cohort C",8,0.00105964862168436
+"16S","Genus","Bacteroidota","Parabacteroides_B","Lab","Initial","Cohort A",9,0
+"16S","Genus","Bacteroidota","Parabacteroides_B","Lab","Initial","Cohort B",4,0
+"16S","Genus","Bacteroidota","Parabacteroides_B","Lab","Initial","Cohort C",6,0
+"16S","Genus","Bacteroidota","Parabacteroides_B","Lab","Final","Cohort A",9,0.00276448791650012
+"16S","Genus","Bacteroidota","Parabacteroides_B","Lab","Final","Cohort B",6,0
+"16S","Genus","Bacteroidota","Parabacteroides_B","Lab","Final","Cohort C",7,0
+"16S","Genus","Bacteroidota","Unclassified Muribaculaceae","Rewilded","Initial","Cohort A",10,0
+"16S","Genus","Bacteroidota","Unclassified Muribaculaceae","Rewilded","Initial","Cohort B",3,0.0475326329650881
+"16S","Genus","Bacteroidota","Unclassified Muribaculaceae","Rewilded","Initial","Cohort C",8,0.0186803050341474
+"16S","Genus","Bacteroidota","Unclassified Muribaculaceae","Rewilded","Final","Cohort A",10,0.0505015761647285
+"16S","Genus","Bacteroidota","Unclassified Muribaculaceae","Rewilded","Final","Cohort B",6,0.0124428239566313
+"16S","Genus","Bacteroidota","Unclassified Muribaculaceae","Rewilded","Final","Cohort C",8,0.0205237873177392
+"16S","Genus","Bacteroidota","Unclassified Muribaculaceae","Lab","Initial","Cohort A",9,0
+"16S","Genus","Bacteroidota","Unclassified Muribaculaceae","Lab","Initial","Cohort B",4,0.0847966499302021
+"16S","Genus","Bacteroidota","Unclassified Muribaculaceae","Lab","Initial","Cohort C",6,0.000303984966561654
+"16S","Genus","Bacteroidota","Unclassified Muribaculaceae","Lab","Final","Cohort A",9,0.00560353549894872
+"16S","Genus","Bacteroidota","Unclassified Muribaculaceae","Lab","Final","Cohort B",6,0.106479859528408
+"16S","Genus","Bacteroidota","Unclassified Muribaculaceae","Lab","Final","Cohort C",7,0.00522791353383459
+"16S","Genus","Pseudomonadota","Acinetobacter","Rewilded","Initial","Cohort A",10,0.00284974984951836
+"16S","Genus","Pseudomonadota","Acinetobacter","Rewilded","Initial","Cohort B",3,0
+"16S","Genus","Pseudomonadota","Acinetobacter","Rewilded","Initial","Cohort C",8,0.000792854868544513
+"16S","Genus","Pseudomonadota","Acinetobacter","Rewilded","Final","Cohort A",10,0.0329770455439419
+"16S","Genus","Pseudomonadota","Acinetobacter","Rewilded","Final","Cohort B",6,0.116086430883156
+"16S","Genus","Pseudomonadota","Acinetobacter","Rewilded","Final","Cohort C",8,0.0489235546104853
+"16S","Genus","Pseudomonadota","Acinetobacter","Lab","Initial","Cohort A",9,0.00149772225190174
+"16S","Genus","Pseudomonadota","Acinetobacter","Lab","Initial","Cohort B",4,0
+"16S","Genus","Pseudomonadota","Acinetobacter","Lab","Initial","Cohort C",6,0
+"16S","Genus","Pseudomonadota","Acinetobacter","Lab","Final","Cohort A",9,0.0255777813910383
+"16S","Genus","Pseudomonadota","Acinetobacter","Lab","Final","Cohort B",6,0.0014161220043573
+"16S","Genus","Pseudomonadota","Acinetobacter","Lab","Final","Cohort C",7,0.00360427646724547
+"16S","Genus","Pseudomonadota","Brevundimonas","Rewilded","Initial","Cohort A",10,0
+"16S","Genus","Pseudomonadota","Brevundimonas","Rewilded","Initial","Cohort B",3,0.000579005268947947
+"16S","Genus","Pseudomonadota","Brevundimonas","Rewilded","Initial","Cohort C",8,0
+"16S","Genus","Pseudomonadota","Brevundimonas","Rewilded","Final","Cohort A",10,0.00409163245737602
+"16S","Genus","Pseudomonadota","Brevundimonas","Rewilded","Final","Cohort B",6,0.0184644337655397
+"16S","Genus","Pseudomonadota","Brevundimonas","Rewilded","Final","Cohort C",8,0.0145254846981473
+"16S","Genus","Pseudomonadota","Brevundimonas","Lab","Initial","Cohort A",9,0.00154937118151979
+"16S","Genus","Pseudomonadota","Brevundimonas","Lab","Initial","Cohort B",4,0
+"16S","Genus","Pseudomonadota","Brevundimonas","Lab","Initial","Cohort C",6,0.00245522819179665
+"16S","Genus","Pseudomonadota","Brevundimonas","Lab","Final","Cohort A",9,0.00415779594754288
+"16S","Genus","Pseudomonadota","Brevundimonas","Lab","Final","Cohort B",6,0.000411776816965205
+"16S","Genus","Pseudomonadota","Brevundimonas","Lab","Final","Cohort C",7,0.00068837058632977
+"16S","Genus","Pseudomonadota","Methylobacterium","Rewilded","Initial","Cohort A",10,0.000499977439070837
+"16S","Genus","Pseudomonadota","Methylobacterium","Rewilded","Initial","Cohort B",3,0
+"16S","Genus","Pseudomonadota","Methylobacterium","Rewilded","Initial","Cohort C",8,0
+"16S","Genus","Pseudomonadota","Methylobacterium","Rewilded","Final","Cohort A",10,0.00283806027951415
+"16S","Genus","Pseudomonadota","Methylobacterium","Rewilded","Final","Cohort B",6,0.0539239855891251
+"16S","Genus","Pseudomonadota","Methylobacterium","Rewilded","Final","Cohort C",8,0.00568266423592403
+"16S","Genus","Pseudomonadota","Methylobacterium","Lab","Initial","Cohort A",9,0
+"16S","Genus","Pseudomonadota","Methylobacterium","Lab","Initial","Cohort B",4,0
+"16S","Genus","Pseudomonadota","Methylobacterium","Lab","Initial","Cohort C",6,6.32271117855336e-05
+"16S","Genus","Pseudomonadota","Methylobacterium","Lab","Final","Cohort A",9,0.000214869095593159
+"16S","Genus","Pseudomonadota","Methylobacterium","Lab","Final","Cohort B",6,0.00594783840696974
+"16S","Genus","Pseudomonadota","Methylobacterium","Lab","Final","Cohort C",7,0.000640327847858103
+"16S","Genus","Pseudomonadota","Stenotrophomonas_A","Rewilded","Initial","Cohort A",10,0.000642847924084392
+"16S","Genus","Pseudomonadota","Stenotrophomonas_A","Rewilded","Initial","Cohort B",3,0.000202651844131782
+"16S","Genus","Pseudomonadota","Stenotrophomonas_A","Rewilded","Initial","Cohort C",8,5.79419035846724e-05
+"16S","Genus","Pseudomonadota","Stenotrophomonas_A","Rewilded","Final","Cohort A",10,0.00416653076078935
+"16S","Genus","Pseudomonadota","Stenotrophomonas_A","Rewilded","Final","Cohort B",6,0.0274458081118894
+"16S","Genus","Pseudomonadota","Stenotrophomonas_A","Rewilded","Final","Cohort C",8,0.01775685351258
+"16S","Genus","Pseudomonadota","Stenotrophomonas_A","Lab","Initial","Cohort A",9,0.000361985892550096
+"16S","Genus","Pseudomonadota","Stenotrophomonas_A","Lab","Initial","Cohort B",4,0
+"16S","Genus","Pseudomonadota","Stenotrophomonas_A","Lab","Initial","Cohort C",6,0.000354071825998988
+"16S","Genus","Pseudomonadota","Stenotrophomonas_A","Lab","Final","Cohort A",9,0.000965233978137461
+"16S","Genus","Pseudomonadota","Stenotrophomonas_A","Lab","Final","Cohort B",6,0.00185185185185185
+"16S","Genus","Pseudomonadota","Stenotrophomonas_A","Lab","Final","Cohort C",7,0.000283446712018141
+"16S","Genus","Pseudomonadota","Telluria","Rewilded","Initial","Cohort A",10,0.00265742635312304
+"16S","Genus","Pseudomonadota","Telluria","Rewilded","Initial","Cohort B",3,0
+"16S","Genus","Pseudomonadota","Telluria","Rewilded","Initial","Cohort C",8,0
+"16S","Genus","Pseudomonadota","Telluria","Rewilded","Final","Cohort A",10,0.00420077549007673
+"16S","Genus","Pseudomonadota","Telluria","Rewilded","Final","Cohort B",6,0.00832662628643257
+"16S","Genus","Pseudomonadota","Telluria","Rewilded","Final","Cohort C",8,0.00965592291380965
+"16S","Genus","Pseudomonadota","Telluria","Lab","Initial","Cohort A",9,0.000456160568520119
+"16S","Genus","Pseudomonadota","Telluria","Lab","Initial","Cohort B",4,0
+"16S","Genus","Pseudomonadota","Telluria","Lab","Initial","Cohort C",6,0
+"16S","Genus","Pseudomonadota","Telluria","Lab","Final","Cohort A",9,0.0625668362199152
+"16S","Genus","Pseudomonadota","Telluria","Lab","Final","Cohort B",6,0
+"16S","Genus","Pseudomonadota","Telluria","Lab","Final","Cohort C",7,0
+"16S","Genus","Verrucomicrobiota","Akkermansia","Rewilded","Initial","Cohort A",10,0.0177164541320017
+"16S","Genus","Verrucomicrobiota","Akkermansia","Rewilded","Initial","Cohort B",3,0.0039274822296056
+"16S","Genus","Verrucomicrobiota","Akkermansia","Rewilded","Initial","Cohort C",8,0.00676652115083629
+"16S","Genus","Verrucomicrobiota","Akkermansia","Rewilded","Final","Cohort A",10,0.0128329949831004
+"16S","Genus","Verrucomicrobiota","Akkermansia","Rewilded","Final","Cohort B",6,0.0125490972993028
+"16S","Genus","Verrucomicrobiota","Akkermansia","Rewilded","Final","Cohort C",8,0.00446950281814569
+"16S","Genus","Verrucomicrobiota","Akkermansia","Lab","Initial","Cohort A",9,0.034066785977728
+"16S","Genus","Verrucomicrobiota","Akkermansia","Lab","Initial","Cohort B",4,0.0129102714867906
+"16S","Genus","Verrucomicrobiota","Akkermansia","Lab","Initial","Cohort C",6,0.00559884357509237
+"16S","Genus","Verrucomicrobiota","Akkermansia","Lab","Final","Cohort A",9,0.0233107064361165
+"16S","Genus","Verrucomicrobiota","Akkermansia","Lab","Final","Cohort B",6,0.00046656298600311
+"16S","Genus","Verrucomicrobiota","Akkermansia","Lab","Final","Cohort C",7,0.0201213962937533
+"16S","Phylum","Actinomycetota","Actinomycetota","Rewilded","Initial","Cohort A",10,0.0115559617050339
+"16S","Phylum","Actinomycetota","Actinomycetota","Rewilded","Initial","Cohort B",3,0.0074806331174878
+"16S","Phylum","Actinomycetota","Actinomycetota","Rewilded","Initial","Cohort C",8,0.00785318842105419
+"16S","Phylum","Actinomycetota","Actinomycetota","Rewilded","Final","Cohort A",10,0.167965583618693
+"16S","Phylum","Actinomycetota","Actinomycetota","Rewilded","Final","Cohort B",6,0.320010022479143
+"16S","Phylum","Actinomycetota","Actinomycetota","Rewilded","Final","Cohort C",8,0.0987386518086603
+"16S","Phylum","Actinomycetota","Actinomycetota","Lab","Initial","Cohort A",9,0.00909681746524126
+"16S","Phylum","Actinomycetota","Actinomycetota","Lab","Initial","Cohort B",4,0
+"16S","Phylum","Actinomycetota","Actinomycetota","Lab","Initial","Cohort C",6,0.0234544546474668
+"16S","Phylum","Actinomycetota","Actinomycetota","Lab","Final","Cohort A",9,0.0654655469109022
+"16S","Phylum","Actinomycetota","Actinomycetota","Lab","Final","Cohort B",6,0.0716872245594098
+"16S","Phylum","Actinomycetota","Actinomycetota","Lab","Final","Cohort C",7,0.042090154280229
+"16S","Phylum","Bacillota","Bacillota","Rewilded","Initial","Cohort A",10,0.771487674137697
+"16S","Phylum","Bacillota","Bacillota","Rewilded","Initial","Cohort B",3,0.698612669027956
+"16S","Phylum","Bacillota","Bacillota","Rewilded","Initial","Cohort C",8,0.718624217761356
+"16S","Phylum","Bacillota","Bacillota","Rewilded","Final","Cohort A",10,0.306941174801204
+"16S","Phylum","Bacillota","Bacillota","Rewilded","Final","Cohort B",6,0.172994270892827
+"16S","Phylum","Bacillota","Bacillota","Rewilded","Final","Cohort C",8,0.625784707652532
+"16S","Phylum","Bacillota","Bacillota","Lab","Initial","Cohort A",9,0.704535314393097
+"16S","Phylum","Bacillota","Bacillota","Lab","Initial","Cohort B",4,0.542782991815558
+"16S","Phylum","Bacillota","Bacillota","Lab","Initial","Cohort C",6,0.767987857407403
+"16S","Phylum","Bacillota","Bacillota","Lab","Final","Cohort A",9,0.465027395186886
+"16S","Phylum","Bacillota","Bacillota","Lab","Final","Cohort B",6,0.451648617990422
+"16S","Phylum","Bacillota","Bacillota","Lab","Final","Cohort C",7,0.700475799798822
+"16S","Phylum","Bacteroidota","Bacteroidota","Rewilded","Initial","Cohort A",10,0.176270027587803
+"16S","Phylum","Bacteroidota","Bacteroidota","Rewilded","Initial","Cohort B",3,0.269394195024812
+"16S","Phylum","Bacteroidota","Bacteroidota","Rewilded","Initial","Cohort C",8,0.25788939394659
+"16S","Phylum","Bacteroidota","Bacteroidota","Rewilded","Final","Cohort A",10,0.320258414058177
+"16S","Phylum","Bacteroidota","Bacteroidota","Rewilded","Final","Cohort B",6,0.120686592806126
+"16S","Phylum","Bacteroidota","Bacteroidota","Rewilded","Final","Cohort C",8,0.115091645809682
+"16S","Phylum","Bacteroidota","Bacteroidota","Lab","Initial","Cohort A",9,0.241468654742886
+"16S","Phylum","Bacteroidota","Bacteroidota","Lab","Initial","Cohort B",4,0.424281351973091
+"16S","Phylum","Bacteroidota","Bacteroidota","Lab","Initial","Cohort C",6,0.172197734427406
+"16S","Phylum","Bacteroidota","Bacteroidota","Lab","Final","Cohort A",9,0.225591747753768
+"16S","Phylum","Bacteroidota","Bacteroidota","Lab","Final","Cohort B",6,0.424343828634664
+"16S","Phylum","Bacteroidota","Bacteroidota","Lab","Final","Cohort C",7,0.219262565126278
+"16S","Phylum","Other phyla","Other phyla","Rewilded","Initial","Cohort A",10,0.0206393849615398
+"16S","Phylum","Other phyla","Other phyla","Rewilded","Initial","Cohort B",3,0.00539018335100979
+"16S","Phylum","Other phyla","Other phyla","Rewilded","Initial","Cohort C",8,0.0077129055760526
+"16S","Phylum","Other phyla","Other phyla","Rewilded","Final","Cohort A",10,0.0400388461241473
+"16S","Phylum","Other phyla","Other phyla","Rewilded","Final","Cohort B",6,0.0283096992131046
+"16S","Phylum","Other phyla","Other phyla","Rewilded","Final","Cohort C",8,0.00947829804755945
+"16S","Phylum","Other phyla","Other phyla","Lab","Initial","Cohort A",9,0.0353339190352072
+"16S","Phylum","Other phyla","Other phyla","Lab","Initial","Cohort B",4,0.0129102714867906
+"16S","Phylum","Other phyla","Other phyla","Lab","Initial","Cohort C",6,0.00660585225167508
+"16S","Phylum","Other phyla","Other phyla","Lab","Final","Cohort A",9,0.0310033141052194
+"16S","Phylum","Other phyla","Other phyla","Lab","Final","Cohort B",6,0.00367501169435064
+"16S","Phylum","Other phyla","Other phyla","Lab","Final","Cohort C",7,0.0201213962937533
+"16S","Phylum","Pseudomonadota","Pseudomonadota","Rewilded","Initial","Cohort A",10,0.0200469516079258
+"16S","Phylum","Pseudomonadota","Pseudomonadota","Rewilded","Initial","Cohort B",3,0.0191223194787338
+"16S","Phylum","Pseudomonadota","Pseudomonadota","Rewilded","Initial","Cohort C",8,0.00792029429494778
+"16S","Phylum","Pseudomonadota","Pseudomonadota","Rewilded","Final","Cohort A",10,0.16479598139778
+"16S","Phylum","Pseudomonadota","Pseudomonadota","Rewilded","Final","Cohort B",6,0.357999414608798
+"16S","Phylum","Pseudomonadota","Pseudomonadota","Rewilded","Final","Cohort C",8,0.150906696681566
+"16S","Phylum","Pseudomonadota","Pseudomonadota","Lab","Initial","Cohort A",9,0.00956529436356832
+"16S","Phylum","Pseudomonadota","Pseudomonadota","Lab","Initial","Cohort B",4,0.0200253847245595
+"16S","Phylum","Pseudomonadota","Pseudomonadota","Lab","Initial","Cohort C",6,0.0297541012660496
+"16S","Phylum","Pseudomonadota","Pseudomonadota","Lab","Final","Cohort A",9,0.212911996043224
+"16S","Phylum","Pseudomonadota","Pseudomonadota","Lab","Final","Cohort B",6,0.0486453171211536
+"16S","Phylum","Pseudomonadota","Pseudomonadota","Lab","Final","Cohort C",7,0.0180500845009178

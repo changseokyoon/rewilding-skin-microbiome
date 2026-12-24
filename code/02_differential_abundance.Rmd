@@ -1,0 +1,92 @@
+---
+title: "2. Differential abundance of genera (ALDEx2)"
+output: html_document
+---
+
+Figures 2B and 4B (Lab against Rewilded mice at Final) and Figures S1B-C and S5B (between cohorts).
+ASV counts are summed to genus and tested with ALDEx2: 1,000 Monte Carlo Dirichlet instances, centred log-ratio
+over all features, one linear model per genus, Holm-adjusted p values.
+
+The Monte Carlo draws depend on the seed and on the order of the rows and columns of the count table, so the
+genus tables are built here in the same order as in the original analysis (`glom_genus()` in `helpers.R`).
+`aldex.glm()` fits one model per genus and Monte Carlo instance: allow two to three hours for the notebook.
+
+```{r setup, message=FALSE, warning=FALSE}
+knitr::opts_chunk$set(message = FALSE, warning = FALSE)
+library(ALDEx2)
+library(dplyr)        # after ALDEx2, so that select() is dplyr's
+source("helpers.R")
+dir.create("../results", showWarnings = FALSE)
+
+bact  <- load_marker("16S")
+fungi <- load_marker("ITS1")
+bact_genus <- glom_genus(skin(bact, c("Pre-acclimation", STAGES)))     # collapsed over all skin libraries
+```
+
+# Lab against Rewilded mice at Final (Figures 2B, 4B)
+
+Model `~ group + cohort`; the estimate is the difference in CLR abundance, Rewilded minus Lab.
+
+```{r final-functions}
+final_test <- function(genus) {
+  d <- pick(genus, genus$meta$timepoint == "Final")
+  design <- model.matrix(~ relevel(group, "Lab") + cohort, d$meta)
+  colnames(design) <- c("Intercept", "Rewilded_vs_Lab", "CohortB", "CohortC")
+  res <- aldex_term(aldex_glm(d$counts, design)$glm, "Rewilded_vs_Lab", d$tax)
+  res <- cbind(n_libraries = ncol(d$counts), res[order(res$p_holm), ])
+  write.csv(res, sprintf("../results/aldex_lab_vs_rewilded_final_%s.csv", genus$marker), row.names = FALSE)
+  res %>% filter(p_holm < 0.05) %>% select(feature, estimate, p_holm, Phylum, Genus)
+}
+```
+
+```{r final-16S}
+final_test(bact_genus)
+```
+
+```{r final-ITS1}
+final_test(glom_genus(skin(fungi), position = "first"))      # fungi: collapsed over the Initial and Final libraries
+```
+
+# Between cohorts (Figures S1B-C, S5B)
+
+Model `~ cohort`, fitted twice on the same Monte Carlo instances: with Cohort B as the reference (A vs B) and
+with Cohort C as the reference (A vs C, B vs C). A positive estimate means higher in the first-named cohort.
+
+```{r cohort-functions}
+cohort_test <- function(d, name) {
+  design <- function(ref) {
+    mm <- model.matrix(~ relevel(cohort, ref), d$meta)
+    colnames(mm) <- c("Intercept", paste0(substr(setdiff(COHORTS, ref), 8, 8), "_vs_", substr(ref, 8, 8)))
+    mm
+  }
+  fit <- aldex_glm(d$counts, design("Cohort B"))
+  clr <- fit$clr; clr@conds <- design("Cohort C")
+  glm_C <- aldex.glm(clr)
+  one <- function(glm, term) setNames(aldex_term(glm, term, d$tax)[, c("estimate", "p_holm")],
+                                      paste(c("estimate", "p_holm"), term, sep = "_"))
+  res <- cbind(feature = rownames(fit$glm), n_libraries = ncol(d$counts), one(fit$glm, "A_vs_B"), one(glm_C, "A_vs_C"),
+               one(glm_C, "B_vs_C"), d$tax[rownames(fit$glm), RANKS[2:6]], row.names = NULL)
+  write.csv(res, sprintf("../results/aldex_between_cohorts_%s.csv", name), row.names = FALSE)
+  res %>% filter(p_holm_A_vs_B < 0.05 | p_holm_A_vs_C < 0.05 | p_holm_B_vs_C < 0.05) %>%
+    select(feature, starts_with("estimate"), starts_with("p_holm"), Genus)
+}
+```
+
+All mice at Initial (Figure S1B) and Rewilded mice at Final (Figure S1C), bacteria:
+
+```{r cohorts-16S}
+cohort_test(pick(bact_genus, bact_genus$meta$timepoint == "Initial"), "initial_16S")
+cohort_test(pick(bact_genus, bact_genus$meta$timepoint == "Final" & bact_genus$meta$group == "Rewilded"), "rewilded_final_16S")
+```
+
+Rewilded mice at Final, fungi (Figure S5B). ASVs with reads at Final, Rewilded libraries kept, then collapsed to genus:
+
+```{r cohorts-ITS1}
+fungi_final    <- skin(fungi, "Final")
+fungi_rewilded <- glom_genus(pick(fungi_final, fungi_final$meta$group == "Rewilded", drop_empty = FALSE), position = "first")
+cohort_test(pick(fungi_rewilded, rep(TRUE, ncol(fungi_rewilded$counts))), "rewilded_final_ITS1")
+```
+
+```{r session}
+sessionInfo()
+```

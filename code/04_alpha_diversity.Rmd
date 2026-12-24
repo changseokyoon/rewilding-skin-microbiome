@@ -1,0 +1,147 @@
+---
+title: "4. Alpha diversity"
+output: html_document
+---
+
+Tables S6 and S10 and the statistics of Figures 3C, 5C, S2 and S6. Shannon, Gini-Simpson and observed ASVs on
+unrarefied counts of skin swabs at Initial and Final. One linear mixed model per index,
+`index ~ group * timepoint + cohort + log10(depth) + (1 | cage) + (1 | mouse)`, REML, Kenward-Roger degrees of
+freedom. Gini-Simpson is modelled on the logit scale. Per-cohort contrasts use the three-way model
+(`group * timepoint * cohort`).
+
+```{r setup, message=FALSE, warning=FALSE}
+knitr::opts_chunk$set(message = FALSE, warning = FALSE)
+library(dplyr)
+library(tidyr)
+library(vegan)
+library(lmerTest)
+library(emmeans)
+source("helpers.R")
+dir.create("../results", showWarnings = FALSE)
+stopifnot(requireNamespace("pbkrtest", quietly = TRUE))     # without it emmeans falls back to Satterthwaite
+emm_options(lmer.df = "kenward-roger")
+MARKERS <- c("16S", "ITS1")
+INDICES <- c(Shannon = "Shannon", Simpson = "Simpson_logit", Observed = "Observed")
+
+alpha <- lapply(setNames(MARKERS, MARKERS), function(m) {
+  a <- alpha_table(skin(load_marker(m)))
+  a$Simpson_logit <- qlogis(pmin(pmax(a$Simpson, 1e-6), 1 - 1e-6))
+  a
+})
+for (m in MARKERS)
+  write.csv(alpha[[m]][, c("library_id", "mouse_id", "cohort", "group", "timepoint", "cage", "depth",
+                           "Shannon", "Simpson", "Observed")],
+            sprintf("../results/alpha_per_library_%s.csv", m), row.names = FALSE)
+```
+
+# Models
+
+```{r models}
+fit <- function(a, rhs) lapply(INDICES, function(y) lmer(as.formula(paste(y, rhs)), data = a))
+mods  <- lapply(alpha, fit, "~ group * timepoint + cohort + logdepth + (1 | cage_id) + (1 | mouse_id)")
+mods3 <- lapply(alpha, fit, "~ group * timepoint * cohort + logdepth + (1 | cage_id) + (1 | mouse_id)")
+each  <- function(f) bind_rows(lapply(MARKERS, function(m) bind_rows(lapply(names(INDICES), function(i)
+  cbind(marker = m, index = i, f(m, i))))))
+```
+
+# Type III F tests (Tables S6A, S10A)
+
+```{r anova}
+tests <- each(function(m, i) {
+  a <- as.data.frame(anova(mods[[m]][[i]], ddf = "Kenward-Roger"))
+  data.frame(term = rownames(a), NumDF = a$NumDF, DenDF = a$DenDF, F = a$`F value`, p = a$`Pr(>F)`)
+})
+write.csv(tests, "../results/alpha_anova.csv", row.names = FALSE)
+tests %>% filter(term == "group:timepoint") %>% mutate(across(c(DenDF, F, p), ~ signif(.x, 3)))
+```
+
+# Marginal means and planned contrasts (Tables S6A2-A3, S10A2-A3)
+
+Cohort-adjusted marginal means at the mean log10 depth. Four planned contrasts per index; p values are
+BH-adjusted within index and the 95% intervals are unadjusted. Gini-Simpson means are back-transformed;
+its contrasts stay on the logit scale.
+
+```{r contrasts}
+emm_of <- function(m, i) {
+  mod <- mods[[m]][[i]]
+  emmeans(if (i == "Simpson") update(ref_grid(mod), tran = "logit") else mod, ~ group * timepoint)
+}
+means <- each(function(m, i) as.data.frame(summary(emm_of(m, i), type = "response")) %>%
+                rename(any_of(c(emmean = "response"))) %>%
+                select(group, timepoint, mean = emmean, SE, df, lower.CL, upper.CL))
+
+planned <- function(em) {
+  g  <- as.data.frame(em)
+  is <- function(grp, tp) as.numeric(g$group == grp & g$timepoint == tp)
+  contrast(em, adjust = "BH", method = list(
+    "Rewilded: Final - Initial" = is("Rewilded", "Final")   - is("Rewilded", "Initial"),
+    "Lab: Final - Initial"      = is("Lab", "Final")        - is("Lab", "Initial"),
+    "Initial: Rewilded - Lab"   = is("Rewilded", "Initial") - is("Lab", "Initial"),
+    "Final: Rewilded - Lab"     = is("Rewilded", "Final")   - is("Lab", "Final")))
+}
+contrasts <- each(function(m, i) {
+  pc <- planned(emm_of(m, i))
+  ci <- as.data.frame(confint(pc, adjust = "none"))
+  as.data.frame(summary(pc)) %>%
+    transmute(contrast, estimate, SE, df, lower.CL = ci$lower.CL, upper.CL = ci$upper.CL, t = t.ratio, p_BH = p.value)
+})
+write.csv(means,     "../results/alpha_marginal_means.csv", row.names = FALSE)
+write.csv(contrasts, "../results/alpha_planned_contrasts.csv", row.names = FALSE)
+contrasts %>% mutate(across(where(is.numeric), ~ signif(.x, 3)))
+```
+
+# Per-cohort contrasts (Tables S6B, S10C)
+
+Final - Initial within each group x cohort combination, from the three-way model; the six contrasts of an
+index are BH-adjusted together.
+
+```{r per-cohort}
+per_cohort <- each(function(m, i) {
+  mod <- mods3[[m]][[i]]
+  a3  <- as.data.frame(anova(mod, ddf = "Kenward-Roger"))
+  n   <- alpha[[m]] %>% count(cohort, group, timepoint) %>% pivot_wider(names_from = timepoint, values_from = n, values_fill = 0)
+  as.data.frame(summary(contrast(emmeans(mod, ~ timepoint | group * cohort), method = "revpairwise"),
+                        by = NULL, adjust = "BH")) %>%
+    left_join(n, by = c("cohort", "group")) %>% arrange(cohort, group) %>%
+    transmute(cohort, group, contrast, n_initial = Initial, n_final = Final, estimate, SE, p_BH = p.value,
+              three_way_p = a3["group:timepoint:cohort", "Pr(>F)"])
+})
+write.csv(per_cohort, "../results/alpha_per_cohort_contrasts.csv", row.names = FALSE)
+per_cohort %>% filter(index == "Shannon") %>% mutate(across(where(is.numeric), ~ signif(.x, 3)))
+```
+
+# Descriptive values (Table S10B)
+
+```{r descriptives}
+descr <- bind_rows(lapply(MARKERS, function(m) alpha[[m]] %>%
+  pivot_longer(c(Shannon, Simpson, Observed), names_to = "index") %>%
+  group_by(marker = m, index, group, timepoint) %>%
+  summarise(n = n(), mean = mean(value), sd = sd(value), median = median(value), min = min(value), max = max(value),
+            .groups = "drop")))
+write.csv(descr, "../results/alpha_descriptives.csv", row.names = FALSE)
+```
+
+# Fungi: cohort differences and Wallemia among Rewilded mice at Final (Tables S10D-E)
+
+```{r fungi-rewilded-final}
+d   <- skin(load_marker("ITS1"))
+rwF <- alpha[["ITS1"]] %>% filter(group == "Rewilded", timepoint == "Final")
+anova(lm(Shannon ~ cohort, data = rwF))                                   # one-way ANOVA, Shannon ~ cohort
+
+rel <- sweep(d$counts, 2, colSums(d$counts), "/")
+wallemia <- rownames(d$tax)[grepl("Wallemia", d$tax$Genus)]
+rwF$wallemia_pct <- 100 * colSums(rel[wallemia, rwF$library_id, drop = FALSE])
+rwF$wallemia_top <- rownames(rel)[apply(rel[, rwF$library_id], 2, which.max)] %in% wallemia
+by_cohort <- rwF %>% group_by(cohort) %>%
+  summarise(n_mice = n(), n_cages = n_distinct(cage_id), mean_Shannon = mean(Shannon),
+            mean_wallemia_pct = mean(wallemia_pct), libraries_with_Wallemia_as_top_ASV = sum(wallemia_top))
+write.csv(by_cohort, "../results/alpha_fungi_rewilded_final_by_cohort.csv", row.names = FALSE)
+write.csv(rwF[, c("library_id", "mouse_id", "cohort", "cage", "Shannon", "wallemia_pct", "wallemia_top")],
+          "../results/alpha_fungi_rewilded_final_per_library.csv", row.names = FALSE)
+as.data.frame(by_cohort)
+cor.test(rwF$wallemia_pct, rwF$Shannon)                                   # Pearson r, Fisher z interval
+```
+
+```{r session}
+sessionInfo()
+```

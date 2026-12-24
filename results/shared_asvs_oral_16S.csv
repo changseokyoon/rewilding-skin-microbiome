@@ -1,0 +1,4 @@
+"ASV","Genus","Species","rewilded_enriched_genus","rewilded_exclusive","facility_libraries_detected","facility_libraries_any_read","reference_libraries_detected","mice detected, Cohort A","mice detected, Cohort B","mice detected, Cohort C","mean RA %, Cohort A","mean RA %, Cohort B","mean RA %, Cohort C"
+"ASV53","Bacteroides_H",NA,TRUE,TRUE,0,0,2,9,2,7,0.2336,0.166,0.636
+"ASV31","Mammaliicoccus","sciuri",TRUE,TRUE,0,0,3,10,6,5,0.855,1.2109,0.3943
+"ASV7","Staphylococcus","saprophyticus",FALSE,TRUE,0,0,1,9,6,8,0.2784,1.6202,5.0835

@@ -1,0 +1,133 @@
+---
+title: "1. Community composition: relative abundances and beta GLMMs of the major phyla"
+output: html_document
+---
+
+Tables S3 and S7 (relative abundances of phyla and genera) and Tables S4 and S8 (beta generalized linear
+mixed models of the major phyla), for bacteria (16S) and fungi (ITS1). Skin swabs at Initial and Final.
+
+```{r setup, message=FALSE, warning=FALSE}
+knitr::opts_chunk$set(message = FALSE, warning = FALSE)
+library(dplyr)
+library(tidyr)
+library(glmmTMB)
+library(emmeans)
+source("helpers.R")
+dir.create("../results", showWarnings = FALSE)
+MARKERS <- c("16S", "ITS1")
+```
+
+# Relative abundances (Tables S3, S7)
+
+Per-library relative abundance of each genus (ASVs summed by genus label) and phylum. Phylum rows are the
+major phyla plus "Other phyla". Genus rows are the genera with a mean of at least 1% in any
+group x timepoint cell (cohorts pooled).
+
+```{r relative-abundance}
+relative_abundance <- function(marker, min_mean_pct = 1) {
+  d   <- skin(load_marker(marker))
+  lab <- taxon_labels(d$tax, marker)
+  rel <- sweep(d$counts, 2, colSums(d$counts), "/")
+  long <- function(m, level) as.data.frame(as.table(m), stringsAsFactors = FALSE) %>%
+    setNames(c("taxon", "library_id", "rel")) %>% mutate(level = level)
+
+  phylum <- ifelse(lab$phylum %in% MAIN_PHYLA[[marker]], lab$phylum, "Other phyla")
+  phy <- long(rowsum(rel, phylum), "Phylum") %>% mutate(phylum = taxon)
+  gen <- long(rowsum(rel, paste(lab$phylum, lab$genus, sep = "|")), "Genus") %>%
+    separate(taxon, c("phylum", "taxon"), sep = "\\|") %>%
+    group_by(phylum, taxon, library_id, level) %>% summarise(rel = sum(rel), .groups = "drop")
+
+  meta <- d$meta[, c("library_id", "mouse_id", "cohort", "group", "timepoint", "cage")]
+  keep <- gen %>% left_join(meta, by = "library_id") %>%
+    group_by(phylum, taxon, group, timepoint) %>% summarise(pct = 100 * mean(rel), .groups = "drop") %>%
+    group_by(phylum, taxon) %>% filter(max(pct) >= min_mean_pct) %>% distinct(phylum, taxon)
+
+  per_library <- bind_rows(phy, semi_join(gen, keep, by = c("phylum", "taxon"))) %>%
+    left_join(meta, by = "library_id") %>% mutate(marker = marker) %>%
+    select(marker, level, phylum, taxon, library_id, mouse_id, cohort, group, timepoint, cage, rel)
+  by_cohort <- per_library %>%
+    group_by(marker, level, phylum, taxon, group, timepoint, cohort) %>%
+    summarise(n = n(), mean_rel = mean(rel), .groups = "drop")
+  list(per_library = per_library, by_cohort = by_cohort)
+}
+ra <- lapply(setNames(MARKERS, MARKERS), relative_abundance)
+for (m in MARKERS) {
+  write.csv(ra[[m]]$by_cohort,   sprintf("../results/relative_abundance_by_cohort_%s.csv", m), row.names = FALSE)
+  write.csv(ra[[m]]$per_library, sprintf("../results/relative_abundance_per_library_%s.csv", m), row.names = FALSE)
+}
+# Phylum means (%), cohorts pooled
+bind_rows(lapply(ra, `[[`, "per_library")) %>% filter(level == "Phylum") %>%
+  group_by(marker, taxon, group, timepoint) %>% summarise(pct = round(100 * mean(rel), 2), .groups = "drop") %>%
+  pivot_wider(names_from = c(group, timepoint), values_from = pct)
+```
+
+# Beta GLMMs of the major phyla (Tables S4, S8)
+
+Relative abundance of each major phylum, moved into (0, 1) by 5e-7, beta family with logit link (glmmTMB):
+
+- pooled model: `y ~ group * timepoint + cohort + log10(depth) + (1 | cage) + (1 | mouse)`
+- per-cohort model: `y ~ group * timepoint * cohort + log10(depth) + (1 | cage) + (1 | mouse)`
+
+Marginal means are averaged over cohorts with equal weights. Within-group Final vs Initial tests are
+BH-adjusted across the modelled phyla within each group.
+
+```{r beta-glmm}
+EPS <- 5e-7
+
+# Same model with the BFGS optimizer if the default fit returns non-finite standard errors
+# (happens when both random-intercept variances are estimated at zero; likelihood and estimates are unchanged)
+fit_beta <- function(formula, data) {
+  m <- glmmTMB(formula, family = beta_family(), data = data)
+  if (all(is.finite(sqrt(diag(vcov(m)$cond))))) return(m)
+  glmmTMB(formula, family = beta_family(), data = data,
+          control = glmmTMBControl(optimizer = optim, optArgs = list(method = "BFGS")))
+}
+
+phylum_glmm <- function(marker) {
+  d   <- skin(load_marker(marker))
+  rel <- rowsum(d$counts, taxon_labels(d$tax, marker)$phylum)
+  rel <- sweep(rel, 2, colSums(rel), "/")
+  model_data <- function(phy) with(d$meta, data.frame(
+    y = pmin(pmax(rel[phy, ], EPS), 1 - EPS),
+    group = factor(group, c("Lab", "Rewilded")),               # Lab = reference level
+    stage = timepoint, cohort = cohort, mouse = factor(mouse_id), cage = factor(cage_id),
+    logdepth = logdepth - mean(logdepth)))
+
+  pooled <- bind_rows(lapply(setNames(nm = MAIN_PHYLA[[marker]]), function(phy) {
+    m  <- fit_beta(y ~ group * stage + cohort + logdepth + (1 | cage) + (1 | mouse), model_data(phy))
+    em <- emmeans(m, ~ stage | group, type = "response", weights = "equal")
+    s  <- as.data.frame(em)
+    cc <- as.data.frame(summary(contrast(em, "revpairwise"), infer = TRUE))
+    ii <- as.data.frame(summary(contrast(emmeans(m, ~ stage * group, weights = "equal"),
+                                         interaction = c("revpairwise", "revpairwise")), infer = TRUE))
+    data.frame(group = cc$group,
+               initial_pct = 100 * s$response[s$stage == "Initial"], final_pct = 100 * s$response[s$stage == "Final"],
+               odds_ratio = cc$odds.ratio, or_low = cc$asymp.LCL, or_high = cc$asymp.UCL, p = cc$p.value,
+               interaction_or = exp(ii$estimate), interaction_low = exp(ii$asymp.LCL),
+               interaction_high = exp(ii$asymp.UCL), interaction_p = ii$p.value)
+  }), .id = "phylum") %>%
+    mutate(fold_change = final_pct / initial_pct) %>%
+    group_by(group) %>% mutate(q_BH = p.adjust(p, "BH")) %>% ungroup()
+
+  by_cohort <- bind_rows(lapply(setNames(nm = MAIN_PHYLA[[marker]]), function(phy) {
+    m  <- fit_beta(y ~ group * stage * cohort + logdepth + (1 | cage) + (1 | mouse), model_data(phy))
+    em <- emmeans(m, ~ stage | group * cohort, type = "response")
+    s  <- as.data.frame(em); cc <- as.data.frame(contrast(em, "revpairwise"))
+    data.frame(group = cc$group, cohort = cc$cohort,
+               initial_pct = 100 * s$response[s$stage == "Initial"], final_pct = 100 * s$response[s$stage == "Final"],
+               p = cc$p.value)
+  }), .id = "phylum") %>% mutate(fold_change = final_pct / initial_pct)
+
+  list(pooled = cbind(marker = marker, pooled), by_cohort = cbind(marker = marker, by_cohort))
+}
+glmm <- lapply(setNames(MARKERS, MARKERS), phylum_glmm)
+pooled    <- bind_rows(lapply(glmm, `[[`, "pooled"))
+by_cohort <- bind_rows(lapply(glmm, `[[`, "by_cohort"))
+write.csv(pooled,    "../results/phylum_glmm_pooled.csv", row.names = FALSE)
+write.csv(by_cohort, "../results/phylum_glmm_by_cohort.csv", row.names = FALSE)
+pooled %>% mutate(across(where(is.numeric), ~ signif(.x, 3)))
+```
+
+```{r session}
+sessionInfo()
+```

@@ -1,0 +1,3 @@
+"ASV","Genus","Species","rewilded_enriched_genus","rewilded_exclusive","facility_libraries_detected","facility_libraries_any_read","reference_libraries_detected","mice detected, Cohort A","mice detected, Cohort B","mice detected, Cohort C","mean RA %, Cohort A","mean RA %, Cohort B","mean RA %, Cohort C"
+"ASV28","Wallemia",NA,TRUE,TRUE,0,0,1,2,3,4,0.071,0.2454,0.151
+"ASV62","Pyrenochaetopsis","leptospora",FALSE,TRUE,0,0,1,4,4,4,0.1086,0.2787,0.1896

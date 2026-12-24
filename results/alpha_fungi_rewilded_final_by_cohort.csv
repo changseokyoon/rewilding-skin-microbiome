@@ -1,0 +1,4 @@
+"cohort","n_mice","n_cages","mean_Shannon","mean_wallemia_pct","libraries_with_Wallemia_as_top_ASV"
+"Cohort A",10,4,2.36320875579789,54.44100724574,10
+"Cohort B",6,5,3.07095149434919,26.6681058602872,2
+"Cohort C",6,5,3.93481443776053,10.8676343150803,0

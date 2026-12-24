@@ -1,0 +1,105 @@
+---
+title: "5. Rewilded-exclusive ASVs and ASVs shared with the oral cavity, soil and plant leaves"
+output: html_document
+---
+
+Figures 3D and 5D (Rewilded-exclusive ASVs common to all cohorts), S4 and S8 (their share of the community)
+and S3 and S7 (skin ASVs shared with oral swabs, soil and plant leaves).
+
+Run `02_differential_abundance.Rmd` first: the Rewilded-enriched genera marked in the shared-ASV tables are
+read from its results.
+
+```{r setup, message=FALSE, warning=FALSE}
+knitr::opts_chunk$set(message = FALSE, warning = FALSE)
+library(dplyr)
+source("helpers.R")
+dir.create("../results", showWarnings = FALSE)
+MARKERS <- c("16S", "ITS1")
+
+MIN_READS  <- 10      # an ASV is detected in a library with >= 10 reads ...
+MIN_RA     <- 1e-4    # ... that are >= 0.01% of the library
+MIN_MICE   <- 2       # shared set: detected in >= 2 Rewilded mice of every cohort
+PREVALENCE <- 0.50    # cohort-specific sets: detected in >= 50% of a cohort's Rewilded mice
+
+data <- lapply(setNames(MARKERS, MARKERS), load_marker)
+core <- lapply(data, exclusive_core, MIN_READS, MIN_RA)
+sapply(core, function(x) lengths(x$rewilded))               # Rewilded mice at Final, per cohort
+```
+
+# Rewilded-exclusive ASVs common to all cohorts (Figures 3D, 5D)
+
+Detected in Rewilded mice at Final and in no library taken in the facility (all mice at Initial, Lab mice at
+Final, all cohorts).
+
+```{r shared-exclusive}
+exclusive <- lapply(core, shared_exclusive, MIN_MICE)
+for (m in MARKERS) write.csv(exclusive[[m]], sprintf("../results/rewilded_exclusive_asvs_%s.csv", m), row.names = FALSE)
+lapply(exclusive, function(x) x[, c("ASV", paste("mice,", COHORTS), "min_RA_cohort", "Genus", "Species")])
+```
+
+# Share of the community (Figures S4, S8)
+
+Per Rewilded mouse at Final: summed relative abundance of the shared set (panel A) and of each cohort's own
+exclusive set (panel B).
+
+```{r share}
+share <- bind_rows(lapply(MARKERS, function(m) rbind(
+  cbind(marker = m, set = "shared by all cohorts", exclusive_share(core[[m]], exclusive[[m]]$ASV)),
+  cbind(marker = m, set = "cohort's own",          exclusive_share(core[[m]], cohort_exclusive(core[[m]], PREVALENCE))))))
+write.csv(share, "../results/rewilded_exclusive_share.csv", row.names = FALSE)
+share %>% group_by(marker, set, cohort) %>% summarise(n_mice = n(), n_asvs = first(n_asvs), mean_pct = round(mean(pct), 1), .groups = "drop")
+```
+
+# ASVs shared with reference libraries (Figures S3, S7)
+
+Reference libraries: oral swabs of Rewilded mice (2025, separate mice), soil from inside and outside the
+enclosure (16S, 2021 run; matched to skin ASVs by exact sequence) and plant leaves from the enclosure (ITS1).
+The same detection rule applies to every library.
+
+- Oral and leaf panels: Rewilded-exclusive ASVs (above) that are detected in a reference library.
+- Soil panel: skin ASVs classified as *Nocardioides_A baekrokdamisoli* (a Rewilded-enriched genus) that are
+  detected in soil and in at least one Rewilded mouse.
+
+```{r shared}
+genus_name <- function(x, marker) { x <- sub("^g__", "", x); if (marker == "ITS1") sub("_.*", "", x) else sub("_[0-9]+$", "", x) }
+enriched <- lapply(setNames(MARKERS, MARKERS), function(m) {
+  a <- read.csv(sprintf("../results/aldex_lab_vs_rewilded_final_%s.csv", m))
+  g <- genus_name(a$Genus[a$estimate > 0 & a$p_holm < 0.05], m)
+  unique(g[!is.na(g) & g != ""])
+})
+
+shared_table <- function(m, asvs, ref) {
+  co  <- core[[m]]
+  ref <- data[[m]]$counts[, ref, drop = FALSE]                       # all ASVs: detection is relative to the whole library
+  hit <- rownames(ref)[rowSums(presence(ref, MIN_READS, MIN_RA)) > 0]
+  rw  <- unlist(co$rewilded); fac <- unlist(co$facility)
+  asvs <- intersect(intersect(asvs, hit), rownames(co$detected))
+  asvs <- asvs[rowSums(co$detected[asvs, rw, drop = FALSE]) > 0]
+  out <- data.frame(
+    ASV = asvs, Genus = genus_name(co$tax[asvs, "Genus"], m), Species = sub("_[0-9]+$", "", sub("^s__", "", co$tax[asvs, "Species"])),
+    rewilded_enriched_genus = genus_name(co$tax[asvs, "Genus"], m) %in% enriched[[m]],
+    rewilded_exclusive = asvs %in% exclusive[[m]]$ASV,
+    facility_libraries_detected = rowSums(co$detected[asvs, fac, drop = FALSE]),
+    facility_libraries_any_read = rowSums(co$counts[asvs, fac, drop = FALSE] > 0),
+    reference_libraries_detected = rowSums(presence(ref, MIN_READS, MIN_RA)[asvs, , drop = FALSE]),
+    do.call(cbind, lapply(co$rewilded, function(ids) rowSums(co$detected[asvs, ids, drop = FALSE]))),
+    do.call(cbind, lapply(co$rewilded, function(ids) round(100 * rowMeans(co$relab[asvs, ids, drop = FALSE]), 4))),
+    check.names = FALSE, row.names = NULL)
+  names(out)[9:14] <- c(paste("mice detected,", COHORTS), paste("mean RA %,", COHORTS))
+  out[order(!out$rewilded_enriched_genus, out$Genus, out$Species, -rowSums(co$relab[asvs, rw, drop = FALSE])), ]
+}
+libs <- function(m, type) with(data[[m]]$meta, library_id[sample_type == type])
+nocardioides <- with(data[["16S"]]$tax, rownames(data[["16S"]]$tax)[genus_name(Genus, "16S") == "Nocardioides_A" & Species %in% "s__baekrokdamisoli"])
+
+shared <- list(
+  oral_16S  = shared_table("16S",  exclusive[["16S"]]$ASV,  libs("16S", "oral")),
+  soil_16S  = shared_table("16S",  nocardioides,            libs("16S", "soil")),
+  oral_ITS1 = shared_table("ITS1", exclusive[["ITS1"]]$ASV, libs("ITS1", "oral")),
+  leaf_ITS1 = shared_table("ITS1", exclusive[["ITS1"]]$ASV, libs("ITS1", "leaf")))
+for (n in names(shared)) write.csv(shared[[n]], sprintf("../results/shared_asvs_%s.csv", n), row.names = FALSE)
+shared
+```
+
+```{r session}
+sessionInfo()
+```

@@ -1,0 +1,93 @@
+"marker","set","cohort","library_id","mouse_id","n_asvs","pct"
+"16S","shared by all cohorts","Cohort A","VXV20808","M09",14,2.8181175916477
+"16S","shared by all cohorts","Cohort A","VXV20809","M01",14,0.68364422308885
+"16S","shared by all cohorts","Cohort A","VXV20811","M02",14,2.16549548257565
+"16S","shared by all cohorts","Cohort A","VXV20812","M03",14,2.14857975236708
+"16S","shared by all cohorts","Cohort A","VXV20813","M04",14,3.52112676056338
+"16S","shared by all cohorts","Cohort A","VXV20814","M05",14,2.51769526884391
+"16S","shared by all cohorts","Cohort A","VXV20815","M06",14,0.704302051188963
+"16S","shared by all cohorts","Cohort A","VXV20816","M08",14,1.11701753975131
+"16S","shared by all cohorts","Cohort A","VXV20817","M10",14,1.8239017265271
+"16S","shared by all cohorts","Cohort A","VXV20818","M11",14,3.79685125175647
+"16S","shared by all cohorts","Cohort B","VXV21286","M12",14,15.868544600939
+"16S","shared by all cohorts","Cohort B","VXV21287","M13",14,27.0034843205575
+"16S","shared by all cohorts","Cohort B","VXV21289","M15",14,14.0740740740741
+"16S","shared by all cohorts","Cohort B","VXV21290","M16",14,15.0702426564496
+"16S","shared by all cohorts","Cohort B","VXV21291","M17",14,16.1928535108399
+"16S","shared by all cohorts","Cohort B","VXV21294","M19",14,18.4615384615385
+"16S","shared by all cohorts","Cohort C","VXV21537","M20",14,21.2195808130539
+"16S","shared by all cohorts","Cohort C","VXV21538","M21",14,5.35441868460067
+"16S","shared by all cohorts","Cohort C","VXV21539","M22",14,11.4238522213982
+"16S","shared by all cohorts","Cohort C","VXV21540","M23",14,6.15317477634737
+"16S","shared by all cohorts","Cohort C","VXV21541","M24",14,23.5600986958054
+"16S","shared by all cohorts","Cohort C","VXV21542","M25",14,16.4127876569038
+"16S","shared by all cohorts","Cohort C","VXV21543","M26",14,12.8846634976232
+"16S","shared by all cohorts","Cohort C","VXV21544","M27",14,27.1440742143128
+"16S","cohort's own","Cohort A","VXV20808","M09",86,19.0124813564644
+"16S","cohort's own","Cohort A","VXV20809","M01",86,5.12145844100926
+"16S","cohort's own","Cohort A","VXV20811","M02",86,37.9391940341317
+"16S","cohort's own","Cohort A","VXV20812","M03",86,18.2520029133285
+"16S","cohort's own","Cohort A","VXV20813","M04",86,28.6881545684363
+"16S","cohort's own","Cohort A","VXV20814","M05",86,20.3123059729293
+"16S","cohort's own","Cohort A","VXV20815","M06",86,7.09566164458159
+"16S","cohort's own","Cohort A","VXV20816","M08",86,10.067208392853
+"16S","cohort's own","Cohort A","VXV20817","M10",86,19.0741919778285
+"16S","cohort's own","Cohort A","VXV20818","M11",86,24.3870264689857
+"16S","cohort's own","Cohort B","VXV21286","M12",31,26.8544600938967
+"16S","cohort's own","Cohort B","VXV21287","M13",31,34.5238095238095
+"16S","cohort's own","Cohort B","VXV21289","M15",31,47.7777777777778
+"16S","cohort's own","Cohort B","VXV21290","M16",31,18.6143039591315
+"16S","cohort's own","Cohort B","VXV21291","M17",31,28.2207738177784
+"16S","cohort's own","Cohort B","VXV21294","M19",31,25.025641025641
+"16S","cohort's own","Cohort C","VXV21537","M20",62,48.4280489520326
+"16S","cohort's own","Cohort C","VXV21538","M21",62,18.2806557658838
+"16S","cohort's own","Cohort C","VXV21539","M22",62,27.4691566102609
+"16S","cohort's own","Cohort C","VXV21540","M23",62,24.1981234998909
+"16S","cohort's own","Cohort C","VXV21541","M24",62,57.5149806133239
+"16S","cohort's own","Cohort C","VXV21542","M25",62,46.7573221757322
+"16S","cohort's own","Cohort C","VXV21543","M26",62,36.552414310733
+"16S","cohort's own","Cohort C","VXV21544","M27",62,64.2985611510791
+"ITS1","shared by all cohorts","Cohort A","VXV21121","M09",11,10.6953039679651
+"ITS1","shared by all cohorts","Cohort A","VXV21122","M01",11,2.1901443504231
+"ITS1","shared by all cohorts","Cohort A","VXV21124","M02",11,6.16660384470411
+"ITS1","shared by all cohorts","Cohort A","VXV21125","M03",11,7.59329567552551
+"ITS1","shared by all cohorts","Cohort A","VXV21126","M04",11,9.19700400627069
+"ITS1","shared by all cohorts","Cohort A","VXV21127","M05",11,10.4901960784314
+"ITS1","shared by all cohorts","Cohort A","VXV21128","M06",11,6.11111111111111
+"ITS1","shared by all cohorts","Cohort A","VXV21129","M08",11,8.99336714787359
+"ITS1","shared by all cohorts","Cohort A","VXV21130","M10",11,8.37602764208269
+"ITS1","shared by all cohorts","Cohort A","VXV21131","M11",11,9.02115787026273
+"ITS1","shared by all cohorts","Cohort B","VXV21622","M12",11,3.76004947433519
+"ITS1","shared by all cohorts","Cohort B","VXV21623","M13",11,3.93276244846178
+"ITS1","shared by all cohorts","Cohort B","VXV21625","M15",11,4.04976823615516
+"ITS1","shared by all cohorts","Cohort B","VXV21627","M17",11,3.07636495555959
+"ITS1","shared by all cohorts","Cohort B","VXV21629","M18",11,1.27440904419322
+"ITS1","shared by all cohorts","Cohort B","VXV21630","M19",11,2.87303925006429
+"ITS1","shared by all cohorts","Cohort C","VXV21873","M20",11,4.38600336036233
+"ITS1","shared by all cohorts","Cohort C","VXV21874","M21",11,5.85467532942453
+"ITS1","shared by all cohorts","Cohort C","VXV21875","M22",11,4.55010224948875
+"ITS1","shared by all cohorts","Cohort C","VXV21877","M24",11,2.79821563061236
+"ITS1","shared by all cohorts","Cohort C","VXV21878","M25",11,4.699204926697
+"ITS1","shared by all cohorts","Cohort C","VXV21880","M27",11,5.73078631719236
+"ITS1","cohort's own","Cohort A","VXV21121","M09",14,17.1241354204587
+"ITS1","cohort's own","Cohort A","VXV21122","M01",14,12.0706819313091
+"ITS1","cohort's own","Cohort A","VXV21124","M02",14,17.8439502450057
+"ITS1","cohort's own","Cohort A","VXV21125","M03",14,13.1308454486527
+"ITS1","cohort's own","Cohort A","VXV21126","M04",14,17.6624281484062
+"ITS1","cohort's own","Cohort A","VXV21127","M05",14,20.7843137254902
+"ITS1","cohort's own","Cohort A","VXV21128","M06",14,9.87373737373737
+"ITS1","cohort's own","Cohort A","VXV21129","M08",14,17.3234490831057
+"ITS1","cohort's own","Cohort A","VXV21130","M10",14,15.5367568211605
+"ITS1","cohort's own","Cohort A","VXV21131","M11",14,21.3593737890413
+"ITS1","cohort's own","Cohort B","VXV21622","M12",36,12.4848484848485
+"ITS1","cohort's own","Cohort B","VXV21623","M13",36,14.849349825563
+"ITS1","cohort's own","Cohort B","VXV21625","M15",36,14.2961697975116
+"ITS1","cohort's own","Cohort B","VXV21627","M17",36,15.4144748775621
+"ITS1","cohort's own","Cohort B","VXV21629","M18",36,12.1788283658787
+"ITS1","cohort's own","Cohort B","VXV21630","M19",36,18.9190452813428
+"ITS1","cohort's own","Cohort C","VXV21873","M20",92,38.9933523266857
+"ITS1","cohort's own","Cohort C","VXV21874","M21",92,41.4569035922815
+"ITS1","cohort's own","Cohort C","VXV21875","M22",92,42.5102249488753
+"ITS1","cohort's own","Cohort C","VXV21877","M24",92,32.9413127860495
+"ITS1","cohort's own","Cohort C","VXV21878","M25",92,42.2330989475619
+"ITS1","cohort's own","Cohort C","VXV21880","M27",92,57.4189249222568

@@ -1,0 +1,123 @@
+---
+title: "3. Beta diversity: within-mouse change, PERMANOVA and dispersion on Aitchison distance"
+output: html_document
+---
+
+Tables S5 and S9 and the statistics of Figures 3A-B and 5A-B. Skin swabs at Initial and Final;
+ASV level, unrarefied counts, Aitchison distance (robust CLR, ASVs present in at least 5% of libraries).
+
+```{r setup, message=FALSE, warning=FALSE}
+knitr::opts_chunk$set(message = FALSE, warning = FALSE)
+library(dplyr)
+library(vegan)
+library(permute)
+library(lmerTest)
+library(emmeans)
+source("helpers.R")
+dir.create("../results", showWarnings = FALSE)
+MARKERS <- c("16S", "ITS1")
+
+data <- lapply(setNames(MARKERS, MARKERS), function(m) { d <- skin(load_marker(m)); c(d, aitchison(d)) })
+```
+
+# PCA (Figures 3A, 5A)
+
+```{r pca}
+pca <- lapply(data, function(d) prcomp(d$clr, center = TRUE, scale. = FALSE))
+sapply(pca, function(p) round(100 * summary(p)$importance[2, 1:2], 1))      # % variance of PC1 and PC2
+for (m in MARKERS)
+  write.csv(cbind(data[[m]]$meta[, c("library_id", "mouse_id", "cohort", "group", "timepoint")], pca[[m]]$x[, 1:2]),
+            sprintf("../results/pca_scores_%s.csv", m), row.names = FALSE)
+```
+
+# Within-mouse change, Initial to Final (Tables S5A, S9A)
+
+Aitchison distance between the two libraries of each mouse sampled at both timepoints.
+Bacteria: `distance ~ cohort + group + (1 | cage)`, Kenward-Roger F test for group.
+Fungi (few paired mice): exact van Elteren test stratified by cohort.
+
+```{r within-mouse}
+within_mouse <- function(d) {
+  paired <- names(which(table(d$meta$mouse_id) == 2))
+  do.call(rbind, lapply(paired, function(id) {
+    i <- d$meta$library_id[d$meta$mouse_id == id & d$meta$timepoint == "Initial"]
+    f <- d$meta$library_id[d$meta$mouse_id == id & d$meta$timepoint == "Final"]
+    data.frame(mouse_id = id, d$meta[i, c("group", "cohort", "cage_id")], displacement = d$dist[i, f])
+  }))
+}
+disp <- lapply(data, within_mouse)
+for (m in MARKERS) write.csv(disp[[m]], sprintf("../results/within_mouse_change_%s.csv", m), row.names = FALSE)
+sapply(disp, function(x) table(x$group))
+
+# Bacteria
+m_cage <- lmer(displacement ~ cohort + group + (1 | cage_id), data = disp[["16S"]])
+summary(emmeans(m_cage, ~ group))
+anova(m_cage, ddf = "Kenward-Roger")["group", ]
+m_lm <- lm(displacement ~ cohort + group, data = disp[["16S"]])        # same model without the cage term
+summary(emmeans(m_lm, ~ group)); anova(m_lm)["group", ]
+
+# Fungi: ranks within cohort, stratum weight 1 / (n + 1), two-sided p from every within-cohort
+# arrangement of the group labels
+van_elteren_exact <- function(y, group, stratum) {
+  per <- lapply(split(seq_along(y), droplevels(factor(stratum))), function(ix)
+    list(r = rank(y[ix]) / (length(ix) + 1), rew = group[ix] == "Rewilded"))
+  obs  <- sum(sapply(per, function(s) sum(s$r[s$rew])))
+  null <- Reduce(function(a, b) as.vector(outer(a, b, "+")),
+                 lapply(per, function(s) combn(length(s$r), sum(s$rew), function(k) sum(s$r[k]))))
+  mean(abs(null - mean(null)) >= abs(obs - mean(null)) - 1e-12)
+}
+with(disp[["ITS1"]], tapply(displacement, group, median))
+with(disp[["ITS1"]], van_elteren_exact(displacement, group, cohort))
+```
+
+# PERMANOVA (Tables S5B, S9B; Figures 3B, 5B)
+
+One library per mouse at each timepoint. `adonis2`, marginal tests, 999 permutations; depth and group terms
+permuted within cage, cohort permuted freely (`adonis_cage()` in `helpers.R`). Main effects come from the
+additive model, the cohort x group term from the interaction model.
+
+```{r permanova}
+permanova <- function(d, marker) bind_rows(lapply(STAGES, function(st) {
+  idx <- which(d$meta$timepoint == st)
+  dm  <- as.dist(d$dist[idx, idx]); md <- d$meta[idx, ]
+  tidy <- function(a, model) {
+    a <- as.data.frame(a); a$term <- rownames(a)
+    a <- a[!a$term %in% c("Residual", "Total"), ]
+    data.frame(marker = marker, timepoint = st, n = length(idx), model = model, term = a$term, Df = a$Df,
+               SumOfSqs = a$SumOfSqs, R2 = a$R2, F = a$F, p = a$`Pr(>F)`)
+  }
+  rbind(tidy(adonis_cage(dm ~ logdepth + cohort + group, md, md$cage_id), "depth + cohort + group"),
+        tidy(adonis_cage(dm ~ logdepth + cohort * group, md, md$cage_id), "depth + cohort * group"))
+}))
+perm <- bind_rows(lapply(MARKERS, function(m) permanova(data[[m]], m)))
+write.csv(perm, "../results/permanova.csv", row.names = FALSE)
+perm %>% mutate(across(c(SumOfSqs, R2, F), ~ signif(.x, 4)))
+```
+
+# Multivariate dispersion at Final (Tables S5C, S9C)
+
+Distance of each library to its group centroid (`betadisper`), with one centroid per group (cohorts pooled) or
+one per group x cohort. Test: F for group from `distance ~ cohort + group`, p from 99,999 permutations of the
+group labels within cage (`disp_test_cage()` in `helpers.R`). Fungi: Cohort A is left out, because only two of
+its Lab mice have an ITS1 library at Final.
+
+```{r dispersion}
+dispersion <- function(d, marker, exclude = NULL) {
+  fin <- which(d$meta$timepoint == "Final" & !d$meta$cohort %in% exclude)
+  dm  <- d$dist[fin, fin]; md <- droplevels(d$meta[fin, ])
+  pooled <- data.frame(distance = betadisper(as.dist(dm), md$group)$distances, md[, c("group", "cohort", "cage_id")])
+  within <- do.call(rbind, lapply(levels(md$cohort), function(co) {
+    ix <- which(md$cohort == co)
+    data.frame(distance = betadisper(as.dist(dm[ix, ix]), md$group[ix])$distances, md[ix, c("group", "cohort", "cage_id")])
+  }))
+  cbind(marker = marker, n = length(fin), centroid = c("one per group", "one per group x cohort"),
+        rbind(disp_test_cage(pooled), disp_test_cage(within)))
+}
+dispn <- rbind(dispersion(data[["16S"]], "16S"), dispersion(data[["ITS1"]], "ITS1", exclude = "Cohort A"))
+write.csv(dispn, "../results/dispersion.csv", row.names = FALSE)
+dispn
+```
+
+```{r session}
+sessionInfo()
+```

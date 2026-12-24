@@ -1,0 +1,12 @@
+"ASV","mice, Cohort A","mice, Cohort B","mice, Cohort C","mean RA %, Cohort A","mean RA %, Cohort B","mean RA %, Cohort C","min_RA_cohort","mean_RA","Phylum","Class","Order","Family","Genus","Species"
+"ASV78",4,4,4,0.535717224739117,0.275050882674497,1.17830791541376,0.275050882674497,0.639878410723667,"p__Ascomycota","c__Dothideomycetes","o__Pleosporales","f__Periconiaceae","g__Periconia","s__celtidis"
+"ASV8",8,3,3,3.23953153556519,0.184550315964538,0.256706673224168,0.184550315964538,1.5928571495811,"p__Ascomycota","c__Dothideomycetes","o__Cladosporiales","f__Cladosporiaceae","g__Cladosporium","s__velox"
+"ASV40",6,6,6,0.142124425683996,1.29467737176861,1.77791194768495,0.142124425683996,0.902580916980059,"p__Ascomycota","c__Dothideomycetes","o__Mycosphaerellales","f__Mycosphaerellaceae","g__Zymoseptoria",NA
+"ASV62",4,4,4,0.108581873148575,0.278702204637075,0.18964751251938,0.108581873148575,0.177087137928385,"p__Ascomycota","c__Dothideomycetes","o__Pleosporales","f__Pyrenochaetopsidaceae","g__Pyrenochaetopsis","s__leptospora"
+"ASV12",4,4,4,0.0865703354699923,0.281445873621765,0.219060113914707,0.0865703354699923,0.175851785450853,"p__Basidiomycota","c__Wallemiomycetes","o__Wallemiales","f__Wallemiaceae","g__Wallemia","s__hederae"
+"ASV181",2,3,2,0.0732083075857602,0.284172123264483,0.0877611077431532,0.0732083075857602,0.134712839177428,"p__Ascomycota","c__Dothideomycetes","o__Pleosporales","f__Periconiaceae","g__Periconia","s__imperatae"
+"ASV15",5,2,4,0.539430278916783,0.0717484284680965,0.421132172809184,0.0717484284680965,0.379617563492341,"p__Ascomycota","c__Dothideomycetes","o__Cladosporiales","f__Cladosporiaceae","g__Cladosporium","s__cladosporioides"
+"ASV28",2,3,4,0.0709732882565592,0.245369676971138,0.151002234435412,0.0709732882565592,0.140362015954768,"p__Basidiomycota","c__Wallemiomycetes","o__Wallemiales","f__Wallemiaceae","g__Wallemia",NA
+"ASV101",2,2,4,0.068639578116138,0.164372272015039,0.210459682382153,0.068639578116138,0.133426704888388,"p__Ascomycota","c__Dothideomycetes","o__Pleosporales","f__Didymellaceae","g__Stagonosporopsis","s__oculi-hominis"
+"ASV69",2,2,4,0.07179719381389,0.0614930552335002,0.133037146658482,0.0614930552335002,0.0856887795223089,"p__Ascomycota","c__Dothideomycetes","o__Pleosporales","f__Didymellaceae","g__Neoascochyta",NA
+"ASV14",10,2,2,2.94684712816899,0.0194833635094611,0.044804795510882,0.0194833635094611,1.35700910162782,"p__Ascomycota","c__Eurotiomycetes","o__Eurotiales","f__Aspergillaceae","g__Aspergillus","s__ruber"

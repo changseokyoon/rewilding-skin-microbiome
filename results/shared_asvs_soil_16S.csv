@@ -1,0 +1,5 @@
+"ASV","Genus","Species","rewilded_enriched_genus","rewilded_exclusive","facility_libraries_detected","facility_libraries_any_read","reference_libraries_detected","mice detected, Cohort A","mice detected, Cohort B","mice detected, Cohort C","mean RA %, Cohort A","mean RA %, Cohort B","mean RA %, Cohort C"
+"ASV70","Nocardioides_A","baekrokdamisoli",TRUE,FALSE,0,0,1,10,0,2,0.4029,0,0.0524
+"ASV13","Nocardioides_A","baekrokdamisoli",TRUE,FALSE,0,0,1,6,0,4,0.1512,0,0.197
+"ASV94","Nocardioides_A","baekrokdamisoli",TRUE,FALSE,0,0,1,2,2,1,0.0083,0.3421,0.0308
+"ASV130","Nocardioides_A","baekrokdamisoli",TRUE,FALSE,0,0,1,0,0,1,0,0,0.0106
