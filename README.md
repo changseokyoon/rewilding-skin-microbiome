@@ -89,6 +89,6 @@ of rows and columns of the count tables, so the tables should be used as supplie
 
 ## Licence and citation
 
-[LICENCE - e.g. MIT for the code and CC BY 4.0 for the data]
+The code and data tables in this repository are released under the MIT License (see `LICENSE`).
 
 Please cite the paper above and this repository's archived release: [ZENODO DOI].
