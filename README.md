@@ -41,7 +41,7 @@ Columns of `sample_metadata.csv`:
 | `group` | `Rewilded` or `Lab`. Assigned group of the mouse: at Initial, mice of both groups were still in the vivarium |
 | `timepoint` | `Pre-acclimation` (Week -3, Cohort B only), `Initial` (Week -1) or `Final` (Week 4) |
 | `sampling_week` | Week relative to release |
-| `cage` | Vivarium cage, numbered within cohort |
+| `cage` | Vivarium cage, numbered 1-17 across the three cohorts (C01-C17 in Table S1) |
 | `collection_date` | Date of the swab |
 | `amplicon_ng_ul` | Amplicon concentration of the library (ng/µl) |
 | `read_pairs_sequenced` | Read pairs before any filtering |
