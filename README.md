@@ -2,13 +2,13 @@
 
 Data tables and R code for the statistical analyses in
 
-> **Environmental exposure and colony history jointly shape the skin microbiome of rewilded laboratory mice**. Chang S, et al. [JOURNAL / bioRxiv DOI], [YEAR].
+> **Environmental exposure and colony history jointly shape the skin microbiome of rewilded laboratory mice**. Chang S, et al. Preprint, 2026.
 
 Laboratory mice (C57BL/6J) were either kept in the vivarium ("Lab") or released into an outdoor enclosure
 ("Rewilded"). Ear skin was swabbed before release (Initial) and four weeks later (Final) in three cohorts
 (A: 2024; B and C: 2025), and bacterial (16S rRNA gene, V1-V3) and fungal (ITS1) amplicons were sequenced.
 
-Raw reads: NCBI Sequence Read Archive, BioProject **[PRJNAxxxxxxx]**. The `library_id` column of
+Raw reads: NCBI Sequence Read Archive, BioProject accession to be added (deposition in progress). The `library_id` column of
 `data/sample_metadata.csv` is the library name of each SRA record.
 
 ## Contents
@@ -91,4 +91,4 @@ of rows and columns of the count tables, so the tables should be used as supplie
 
 The code and data tables in this repository are released under the MIT License (see `LICENSE`).
 
-Please cite the paper above and this repository's archived release: [ZENODO DOI].
+Please cite the paper above.
