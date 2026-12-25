@@ -98,7 +98,7 @@ perm %>% mutate(across(c(SumOfSqs, R2, F), ~ signif(.x, 4)))
 
 Distance of each library to its group centroid (`betadisper`), with one centroid per group (cohorts pooled) or
 one per group x cohort. Test: F for group from `distance ~ cohort + group`, p from 99,999 permutations of the
-group labels within cage (`disp_test_cage()` in `helpers.R`). Fungi: Cohort A is left out, because only two of
+group labels within cage (`disp_test_cage()` in `helpers.R`). Fungi: Cohort A is left out, because only three of
 its Lab mice have an ITS1 library at Final.
 
 ```{r dispersion}
